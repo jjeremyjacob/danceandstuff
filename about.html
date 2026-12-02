@@ -1,941 +1,1051 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#681d32">
-  <meta name="description" content="About Dance And Stuff: a podcast about dance, art, movies, culture and everything else, hosted by Reid Bartelme, Jack Ferver and Jeremy Jacob.">
-  <title>About — Dance And Stuff</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css">
-
-  <style>
-    :root {
-      --about-paper: #f2efe7;
-      --about-ink: #171714;
-      --about-muted: #77746b;
-      --about-red: #ef533f;
-      --about-pink: #e9a0aa;
-      --about-burgundy: #681d32;
-      --about-wine: #32101f;
-      --about-blue: #244fe5;
-      --about-yellow: #ffe500;
-      --about-gutter: clamp(22px, 5vw, 76px);
-      --about-mono: "DM Mono", monospace;
-      --about-sans: "DM Sans", sans-serif;
-      --about-serif: "Playfair Display", Georgia, serif;
-    }
-
-    .about-page {
-      width: 100%;
-      overflow: hidden;
-      background: var(--about-paper);
-      color: var(--about-ink);
-      font-family: var(--about-sans);
-    }
-
-    .about-page *,
-    .about-page *::before,
-    .about-page *::after {
-      box-sizing: border-box;
-    }
-
-    .about-page a { color: inherit; }
-
-    .about-page .about-kicker {
-      display: block;
-      font: 500 10px/1.4 var(--about-mono);
-      letter-spacing: .13em;
-      text-transform: uppercase;
-    }
-
-    /* HERO */
-
-    .about-hero {
-      position: relative;
-      min-height: min(900px, calc(100svh - 78px));
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: clamp(35px, 5vw, 65px) var(--about-gutter) 30px;
-      isolation: isolate;
-      overflow: hidden;
-      background: var(--about-burgundy);
-      color: white;
-    }
-
-    .about-hero-image {
-      position: absolute;
-      inset: 0;
-      z-index: -2;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      filter: saturate(.85);
-      transform: scale(1.015);
-    }
-
-    .about-hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background:
-        linear-gradient(90deg, rgba(34, 7, 20, .48), transparent 75%),
-        linear-gradient(0deg, rgba(34, 7, 20, .72), transparent 75%);
-    }
-
-    .about-hero-top,
-    .about-hero-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 24px;
-      font: 500 10px var(--about-mono);
-      letter-spacing: .13em;
-      text-transform: uppercase;
-    }
-
-    .about-hero-top span:last-child {
-      color: var(--about-yellow);
-    }
-
-    .about-hero-center {
-      position: relative;
-      margin: auto 0;
-      padding: 65px 0 75px;
-    }
-
-    .about-hero-pretitle {
-      display: inline-block;
-      margin: 0 0 20px 8px;
-      padding: 8px 12px;
-      background: var(--about-yellow);
-      color: var(--about-ink);
-      font: 500 10px var(--about-mono);
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      transform: rotate(-2deg);
-    }
-
-    .about-hero-title {
-      max-width: 1300px;
-      margin: 0;
-      font-size: clamp(78px, 16.5vw, 245px);
-      line-height: .7;
-      letter-spacing: -.105em;
-      font-weight: 900;
-      text-transform: uppercase;
-      color: white;
-    }
-
-    .about-hero-title span {
-      display: block;
-    }
-
-    .about-hero-title em {
-      display: block;
-      margin: .13em 0 0 .17em;
-      color: var(--about-pink);
-      font-family: var(--about-serif);
-      font-weight: 500;
-      font-style: italic;
-      letter-spacing: -.095em;
-      text-transform: lowercase;
-    }
-
-    .about-hero-stamp {
-      position: absolute;
-      right: 5%;
-      bottom: 2%;
-      width: clamp(105px, 13vw, 175px);
-      aspect-ratio: 1;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(255,255,255,.8);
-      border-radius: 50%;
-      color: white;
-      font: 500 10px/1.6 var(--about-mono);
-      letter-spacing: .1em;
-      text-align: center;
-      text-transform: uppercase;
-      transform: rotate(10deg);
-    }
-
-    .about-hero-stamp strong {
-      display: block;
-      color: var(--about-yellow);
-      font: 800 clamp(26px, 4vw, 48px)/.9 var(--about-sans);
-      letter-spacing: -.08em;
-    }
-
-    .about-hero-bottom {
-      align-items: flex-end;
-      border-top: 1px solid rgba(255,255,255,.55);
-      padding-top: 20px;
-    }
-
-    .about-hero-bottom p {
-      max-width: 470px;
-      margin: 0;
-      font: 400 clamp(15px, 1.5vw, 19px)/1.45 var(--about-sans);
-      letter-spacing: -.02em;
-      text-transform: none;
-    }
-
-    .about-hero-bottom span {
-      color: var(--about-yellow);
-      text-align: right;
-      line-height: 1.8;
-    }
-
-    /* HOSTS */
-
-    .about-hosts {
-      position: relative;
-      padding: clamp(65px, 8vw, 110px) var(--about-gutter) clamp(75px, 10vw, 135px);
-      overflow: hidden;
-      background: var(--about-pink);
-      color: var(--about-wine);
-    }
-
-    .about-hosts::after {
-      content: "THREE";
-      position: absolute;
-      right: -2vw;
-      bottom: -9vw;
-      color: rgba(104,29,50,.07);
-      font: 900 clamp(180px, 31vw, 440px)/.8 var(--about-sans);
-      letter-spacing: -.12em;
-      pointer-events: none;
-    }
-
-    .about-hosts-top {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 25px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid rgba(50,16,31,.45);
-    }
-
-    .about-hosts-top h2 {
-      margin: 15px 0 0;
-      font-size: clamp(42px, 7vw, 92px);
-      line-height: .82;
-      letter-spacing: -.085em;
-      font-weight: 900;
-      text-transform: uppercase;
-    }
-
-    .about-hosts-top > span:last-child {
-      padding-bottom: 5px;
-      font: 500 10px var(--about-mono);
-      letter-spacing: .1em;
-      text-align: right;
-      text-transform: uppercase;
-    }
-
-    .about-host-list {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0;
-      margin-top: 40px;
-    }
-
-    .about-host {
-      position: relative;
-      min-height: clamp(190px, 25vw, 330px);
-      padding: 25px 20px 30px 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border-right: 1px solid rgba(50,16,31,.35);
-      transition: padding .3s ease, background .3s ease;
-    }
-
-    .about-host:not(:first-child) {
-      padding-left: clamp(18px, 3vw, 45px);
-    }
-
-    .about-host:last-child {
-      border-right: 0;
-    }
-
-    .about-host-number {
-      font: 500 11px var(--about-mono);
-      letter-spacing: .1em;
-    }
-
-    .about-host-name {
-      margin: 30px 0 0;
-      font-size: clamp(35px, 5.2vw, 76px);
-      line-height: .83;
-      letter-spacing: -.09em;
-      font-weight: 900;
-      text-transform: uppercase;
-    }
-
-    .about-host-name em {
-      display: block;
-      margin-top: .08em;
-      color: var(--about-burgundy);
-      font-family: var(--about-serif);
-      font-weight: 500;
-      text-transform: none;
-    }
-
-    .about-host-role {
-      margin-top: 25px;
-      font: 500 10px var(--about-mono);
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
-    .about-host:hover {
-      padding-top: 15px;
-    }
-
-    /* SECTIONS */
-
-    .about-content-section {
-      position: relative;
-      width: 100%;
-      max-width: none;
-      margin: 0;
-      padding: clamp(76px, 10vw, 150px) var(--about-gutter);
-      display: block;
-      scroll-margin-top: 90px;
-    }
-
-    .about-section-heading {
-      margin: 22px 0 0;
-      font-size: clamp(54px, 10vw, 150px);
-      line-height: .82;
-      letter-spacing: -.085em;
-      font-weight: 900;
-      text-transform: uppercase;
-    }
-
-    .about-section-heading em {
-      font-family: var(--about-serif);
-      font-weight: 500;
-      text-transform: none;
-    }
-
-    /* INTRODUCTION */
-
-    .about-main {
-      background: var(--about-paper);
-      color: var(--about-ink);
-    }
-
-    .about-main-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 30px;
-      padding-bottom: 42px;
-      border-bottom: 1px solid rgba(23,23,20,.3);
-    }
-
-    .about-main-number {
-      padding-bottom: 8px;
-      font: 500 10px var(--about-mono);
-      letter-spacing: .12em;
-    }
-
-    .about-main-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.5fr) minmax(220px, .65fr);
-      gap: clamp(45px, 10vw, 150px);
-      align-items: start;
-      padding-top: 55px;
-    }
-
-    .about-main-copy {
-      max-width: 760px;
-    }
-
-    .about-main-copy p {
-      margin: 0 0 23px;
-      font-size: 15px;
-      line-height: 1.85;
-    }
-
-    .about-main-copy p:first-child {
-      max-width: 750px;
-      margin-bottom: 40px;
-      font: 500 clamp(28px, 3.8vw, 49px)/1.14 var(--about-serif);
-      letter-spacing: -.04em;
-    }
-
-    .about-main-copy strong {
-      color: var(--about-burgundy);
-      font-weight: 700;
-    }
-
-    .about-sidebar {
-      position: relative;
-      border-top: 3px solid var(--about-red);
-    }
-
-    .about-fact {
-      padding: 17px 0 19px;
-      border-bottom: 1px solid rgba(23,23,20,.25);
-    }
-
-    .about-fact span {
-      display: block;
-      margin-bottom: 8px;
-      color: var(--about-muted);
-      font: 500 10px var(--about-mono);
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
-    .about-fact strong {
-      display: block;
-      font-size: 19px;
-      line-height: 1.25;
-      letter-spacing: -.04em;
-    }
-
-    .about-press {
-      padding-top: 23px;
-    }
-
-    .about-press a {
-      display: inline-block;
-      padding-bottom: 6px;
-      border-bottom: 1px solid currentColor;
-      color: var(--about-burgundy);
-      font: 500 10px var(--about-mono);
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      text-decoration: none;
-    }
-
-    .about-press a:hover { color: var(--about-blue); }
-
-    /* SUBJECTS */
-
-    .about-conversation {
-      background: var(--about-red);
-      color: #24100d;
-    }
-
-    .about-conversation-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 50px;
-      margin-bottom: 75px;
-    }
-
-    .about-conversation-header .about-section-heading em {
-      color: #fff0df;
-    }
-
-    .about-conversation-header > p {
-      max-width: 330px;
-      margin: 0 0 7px;
-      font-size: 15px;
-      line-height: 1.6;
-    }
-
-    .about-topics {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      border-top: 1px solid rgba(36,16,13,.45);
-    }
-
-    .about-topic {
-      min-height: 125px;
-      padding: 22px 10px 22px 0;
-      display: grid;
-      grid-template-columns: 48px 1fr;
-      align-items: start;
-      gap: 15px;
-      border-bottom: 1px solid rgba(36,16,13,.45);
-      transition: padding .25s ease, background .25s ease;
-    }
-
-    .about-topic:nth-child(odd) { margin-right: 35px; }
-
-    .about-topic:nth-child(even) {
-      padding-left: 25px;
-      border-left: 1px solid rgba(36,16,13,.35);
-    }
-
-    .about-topic span {
-      padding-top: 7px;
-      font: 500 10px var(--about-mono);
-      letter-spacing: .08em;
-    }
-
-    .about-topic strong {
-      font-size: clamp(25px, 3vw, 43px);
-      line-height: 1;
-      letter-spacing: -.065em;
-      font-weight: 800;
-    }
-
-    .about-topic:hover {
-      padding-left: 18px;
-      background: rgba(255,255,255,.12);
-    }
-
-    .about-topic:nth-child(even):hover { padding-left: 40px; }
-
-    /* HISTORY */
-
-    .about-history {
-      background: var(--about-burgundy);
-      color: var(--about-paper);
-    }
-
-    .about-history-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 40px;
-      margin-bottom: 75px;
-    }
-
-    .about-history-header .about-section-heading em { color: var(--about-pink); }
-
-    .about-history-header > p {
-      max-width: 320px;
-      margin: 0 0 7px;
-      color: rgba(242,239,231,.78);
-      font-size: 15px;
-      line-height: 1.6;
-    }
-
-    .about-timeline {
-      border-top: 1px solid rgba(242,239,231,.45);
-    }
-
-    .about-era {
-      display: grid;
-      grid-template-columns: .65fr 1fr 1.4fr;
-      gap: 35px;
-      align-items: start;
-      padding: 40px 0;
-      border-bottom: 1px solid rgba(242,239,231,.35);
-      transition: padding .25s ease;
-    }
-
-    .about-era:hover { padding-left: 18px; }
-
-    .about-era-years {
-      padding-top: 8px;
-      color: var(--about-pink);
-      font: 500 11px var(--about-mono);
-      letter-spacing: .06em;
-    }
-
-    .about-era-title {
-      font: 500 clamp(28px, 4vw, 48px)/.95 var(--about-serif);
-      letter-spacing: -.04em;
-    }
-
-    .about-era-description {
-      max-width: 510px;
-      color: rgba(242,239,231,.83);
-      font-size: 15px;
-      line-height: 1.65;
-    }
-
-    .about-era-description p { margin: 0; }
-
-    /* SOURCES */
-
-    .about-sources {
-      padding: 55px var(--about-gutter);
-      background: var(--about-wine);
-      color: var(--about-paper);
-    }
-
-    .about-sources-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 35px;
-    }
-
-    .about-sources p {
-      max-width: 720px;
-      margin: 0;
-      color: rgba(242,239,231,.75);
-      font-size: 13px;
-      line-height: 1.7;
-    }
-
-    .about-sources a {
-      color: var(--about-pink);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .about-sources .about-kicker {
-      flex-shrink: 0;
-      color: rgba(242,239,231,.65);
-    }
-
-    /* FOOTER */
-
-    .about-footer {
-      min-height: 82px;
-      padding: 35px var(--about-gutter);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 25px;
-      background: var(--about-pink);
-      color: var(--about-wine);
-      font: 500 10px var(--about-mono);
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
-    .about-footer a {
-      color: var(--about-wine);
-      text-decoration: none;
-    }
-
-    .about-footer a:hover { color: var(--about-blue); }
-
-    /* RESPONSIVE */
-
-    @media (max-width: 800px) {
-      .about-host-list { grid-template-columns: 1fr; }
-
-      .about-host {
-        min-height: 185px;
-        border-right: 0;
-        border-bottom: 1px solid rgba(50,16,31,.35);
-      }
-
-      .about-host:not(:first-child) { padding-left: 0; }
-
-      .about-host-name { font-size: clamp(48px, 10vw, 78px); }
-
-      .about-main-grid {
-        grid-template-columns: 1fr;
-        gap: 45px;
-      }
-
-      .about-sidebar { max-width: 500px; }
-
-      .about-conversation-header,
-      .about-history-header { display: block; }
-
-      .about-conversation-header > p,
-      .about-history-header > p { margin-top: 28px; }
-
-      .about-era {
-        grid-template-columns: .35fr 1fr;
-        gap: 20px 25px;
-      }
-
-      .about-era-description { grid-column: 2; }
-
-      .about-sources-inner {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 18px;
-      }
-    }
-
-    @media (max-width: 540px) {
-      .about-hero { min-height: 680px; }
-
-      .about-hero-title { font-size: clamp(76px, 20vw, 120px); }
-
-      .about-hero-center { padding: 55px 0 100px; }
-
-      .about-hero-stamp {
-        right: 2%;
-        bottom: -2%;
-        width: 100px;
-      }
-
-      .about-hero-bottom {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .about-hero-bottom span { text-align: left; }
-
-      .about-hosts-top {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .about-hosts-top > span:last-child { text-align: left; }
-
-      .about-host { min-height: 165px; }
-
-      .about-main-header {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 20px;
-      }
-
-      .about-section-heading { font-size: clamp(54px, 12vw, 75px); }
-
-      .about-topics { grid-template-columns: 1fr; }
-
-      .about-topic:nth-child(odd) { margin-right: 0; }
-
-      .about-topic:nth-child(even) {
-        padding-left: 0;
-        border-left: 0;
-      }
-
-      .about-topic {
-        min-height: 105px;
-        grid-template-columns: 35px 1fr;
-      }
-
-      .about-topic strong { font-size: 29px; }
-
-      .about-era {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-
-      .about-era-description { grid-column: 1; }
-
-      .about-footer {
-        align-items: flex-start;
-        flex-direction: column;
-        padding-top: 30px;
-        padding-bottom: 30px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .about-page *,
-      .about-page *::before,
-      .about-page *::after {
-        scroll-behavior: auto !important;
-        transition: none !important;
-        animation: none !important;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#244fe5">
+<meta name="description" content="About Dance And Stuff: a podcast about dance, art, movies, culture and everything else, hosted by Reid Bartelme, Jack Ferver and Jeremy Jacob.">
+<title>About — Dance And Stuff</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root {
+  --about-paper: #fff6e9;
+  --about-ink: #171714;
+  --about-muted: #55504b;
+  --about-red: #ff5538;
+  --about-pink: #ff66b3;
+  --about-burgundy: #9e174f;
+  --about-wine: #32101f;
+  --about-blue: #244fe5;
+  --about-yellow: #fff000;
+  --about-orange: #ff793e;
+  --about-purple: #a88bff;
+  --about-lime: #d5ff55;
+  --about-gutter: clamp(22px, 5vw, 76px);
+  --about-mono: "DM Mono", monospace;
+  --about-sans: "DM Sans", sans-serif;
+  --about-serif: "Playfair Display", Georgia, serif;
+}
+
+.about-page {
+  width: 100%;
+  overflow: hidden;
+  background: var(--about-paper);
+  color: var(--about-ink);
+  font-family: var(--about-sans);
+}
+
+.about-page *,
+.about-page *::before,
+.about-page *::after {
+  box-sizing: border-box;
+}
+
+.about-page a { color: inherit; }
+
+.about-kicker {
+  display: block;
+  font: 500 10px/1.4 var(--about-mono);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+/* HERO */
+
+.about-hero {
+  position: relative;
+  min-height: min(900px, calc(100svh - 78px));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(35px, 5vw, 65px) var(--about-gutter) 30px;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--about-blue);
+  color: white;
+}
+
+.about-hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(1.25) contrast(1.04);
+  transform: scale(1.015);
+}
+
+.about-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(18,15,65,.42), transparent 85%),
+    linear-gradient(0deg, rgba(18,15,65,.7), transparent 75%);
+}
+
+.about-hero::after {
+  content: "✳";
+  position: absolute;
+  z-index: -1;
+  top: 12%;
+  right: 5%;
+  color: var(--about-yellow);
+  font: 900 clamp(160px,25vw,360px)/1 var(--about-sans);
+  opacity: .9;
+  animation: about-spin 35s linear infinite;
+  pointer-events: none;
+}
+
+.about-hero-top,
+.about-hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  font: 500 10px var(--about-mono);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.about-hero-top span:last-child {
+  color: var(--about-yellow);
+  background: var(--about-blue);
+  padding: 9px 12px;
+  transform: rotate(2deg);
+}
+
+.about-hero-center {
+  position: relative;
+  margin: auto 0;
+  padding: 65px 0 75px;
+}
+
+.about-hero-pretitle {
+  display: inline-block;
+  margin: 0 0 25px 8px;
+  padding: 10px 14px;
+  background: var(--about-yellow);
+  color: var(--about-ink);
+  font: 500 10px var(--about-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+
+.about-hero-title {
+  position: relative;
+  max-width: 1300px;
+  margin: 0;
+  font-size: clamp(78px,16.5vw,245px);
+  line-height: .7;
+  letter-spacing: -.105em;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: white;
+  animation: about-rise .9s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.about-hero-title span { display: block; }
+
+.about-hero-title em {
+  display: block;
+  margin: .13em 0 0 .17em;
+  color: var(--about-yellow);
+  font-family: var(--about-serif);
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: -.095em;
+  text-transform: lowercase;
+}
+
+.about-hero-stamp {
+  position: absolute;
+  right: 5%;
+  bottom: 2%;
+  width: clamp(105px,13vw,175px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--about-yellow);
+  border-radius: 50%;
+  background: var(--about-pink);
+  color: var(--about-ink);
+  font: 500 10px/1.6 var(--about-mono);
+  letter-spacing: .1em;
+  text-align: center;
+  text-transform: uppercase;
+  transform: rotate(10deg);
+  animation: stamp-float 4s ease-in-out infinite;
+}
+
+.about-hero-stamp strong {
+  display: block;
+  color: var(--about-blue);
+  font: 900 clamp(26px,4vw,48px)/.9 var(--about-sans);
+  letter-spacing: -.08em;
+}
+
+.about-hero-bottom {
+  align-items: flex-end;
+  border-top: 1px solid rgba(255,255,255,.7);
+  padding-top: 20px;
+}
+
+.about-hero-bottom p {
+  max-width: 470px;
+  margin: 0;
+  font: 400 clamp(15px,1.5vw,19px)/1.45 var(--about-sans);
+  letter-spacing: -.02em;
+  text-transform: none;
+}
+
+.about-hero-bottom span {
+  color: var(--about-yellow);
+  text-align: right;
+  line-height: 1.8;
+}
+
+/* MARQUEE */
+
+.about-marquee {
+  overflow: hidden;
+  background: var(--about-yellow);
+  color: var(--about-blue);
+  padding: 16px 0;
+  white-space: nowrap;
+  border-bottom: 2px solid var(--about-ink);
+}
+
+.about-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: about-marquee 32s linear infinite;
+}
+
+.about-marquee span {
+  padding-right: 35px;
+  font: 900 clamp(20px,3vw,35px)/1 var(--about-sans);
+  letter-spacing: -.06em;
+  text-transform: uppercase;
+}
+
+.about-marquee span:nth-child(even) {
+  color: var(--about-red);
+  font-family: var(--about-serif);
+  font-style: italic;
+}
+
+/* HOSTS + HISTORY COMBINED */
+
+.about-people {
+  position: relative;
+  padding: clamp(65px,8vw,110px) var(--about-gutter) clamp(75px,10vw,135px);
+  overflow: hidden;
+  background: var(--about-pink);
+  color: var(--about-wine);
+}
+
+.about-people::after {
+  content: "THREE";
+  position: absolute;
+  right: -2vw;
+  top: 5%;
+  color: rgba(104,29,50,.07);
+  font: 900 clamp(180px,31vw,440px)/.8 var(--about-sans);
+  letter-spacing: -.12em;
+  pointer-events: none;
+}
+
+.about-people-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 25px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid rgba(50,16,31,.5);
+}
+
+.about-people-header h2 {
+  margin: 15px 0 0;
+  font-size: clamp(42px,7vw,92px);
+  line-height: .82;
+  letter-spacing: -.085em;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.about-people-header > span:last-child {
+  padding-bottom: 5px;
+  font: 500 10px var(--about-mono);
+  letter-spacing: .1em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.about-host-list {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.about-host {
+  position: relative;
+  min-height: clamp(230px,29vw,380px);
+  padding: 25px 24px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 2px solid var(--about-wine);
+  background: var(--about-yellow);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), background .3s;
+}
+
+.about-host:nth-child(2) {
+  background: var(--about-orange);
+  transform: rotate(1deg);
+}
+
+.about-host:nth-child(3) {
+  background: var(--about-purple);
+  transform: rotate(-1deg);
+}
+
+.about-host:nth-child(1) { transform: rotate(-1deg); }
+
+.about-host:hover {
+  z-index: 2;
+  transform: translateY(-12px) rotate(0deg) scale(1.02);
+  background: white;
+}
+
+.about-host-number {
+  font: 500 11px var(--about-mono);
+  letter-spacing: .1em;
+}
+
+.about-host-name {
+  margin: 30px 0 0;
+  font-size: clamp(35px,5.2vw,76px);
+  line-height: .83;
+  letter-spacing: -.09em;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.about-host-name em {
+  display: block;
+  margin-top: .08em;
+  color: var(--about-burgundy);
+  font-family: var(--about-serif);
+  font-weight: 500;
+  text-transform: none;
+}
+
+.about-host-role {
+  margin-top: 25px;
+  font: 500 10px var(--about-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* HISTORY WITHIN HOST SECTION */
+
+.about-history-block {
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(85px,12vw,155px);
+  padding: clamp(30px,5vw,65px);
+  background: var(--about-blue);
+  color: white;
+  overflow: hidden;
+}
+
+.about-history-block::after {
+  content: "2017";
+  position: absolute;
+  right: -1%;
+  top: 0;
+  color: rgba(255,255,255,.07);
+  font: 900 clamp(130px,25vw,330px)/.8 var(--about-sans);
+  letter-spacing: -.12em;
+  pointer-events: none;
+}
+
+.about-history-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  margin-bottom: 65px;
+}
+
+.about-history-header .about-section-heading {
+  margin: 20px 0 0;
+  font-size: clamp(55px,9vw,125px);
+  line-height: .8;
+  letter-spacing: -.09em;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.about-history-header .about-section-heading em {
+  color: var(--about-yellow);
+  font-family: var(--about-serif);
+  font-weight: 500;
+}
+
+.about-history-header > p {
+  max-width: 320px;
+  margin: 0 0 7px;
+  color: rgba(255,255,255,.85);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.about-timeline {
+  position: relative;
+  z-index: 1;
+  border-top: 2px solid rgba(255,255,255,.6);
+}
+
+.about-era {
+  display: grid;
+  grid-template-columns: .65fr 1fr 1.4fr;
+  gap: 35px;
+  align-items: start;
+  padding: 35px 0;
+  border-bottom: 2px solid rgba(255,255,255,.4);
+  transition: padding .25s ease, background .25s ease;
+}
+
+.about-era:hover {
+  padding-left: 18px;
+  background: rgba(255,255,255,.08);
+}
+
+.about-era-years {
+  padding-top: 8px;
+  color: var(--about-yellow);
+  font: 500 11px var(--about-mono);
+  letter-spacing: .06em;
+}
+
+.about-era-title {
+  font: 500 clamp(28px,4vw,48px)/.95 var(--about-serif);
+  letter-spacing: -.04em;
+}
+
+.about-era-description {
+  max-width: 510px;
+  color: rgba(255,255,255,.88);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.about-era-description p { margin: 0; }
+
+/* A LITTLE BIT OF EVERYTHING */
+
+.about-main {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(80px,11vw,155px) var(--about-gutter);
+  background: var(--about-yellow);
+  color: var(--about-ink);
+}
+
+.about-main::before {
+  content: "!";
+  position: absolute;
+  right: 2%;
+  top: -10%;
+  color: rgba(255,85,56,.13);
+  font: 900 clamp(300px,55vw,780px)/1 var(--about-sans);
+  letter-spacing: -.12em;
+  pointer-events: none;
+}
+
+.about-main-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+  padding-bottom: 30px;
+  border-bottom: 2px solid var(--about-ink);
+}
+
+.about-main-header .about-kicker {
+  color: var(--about-blue);
+}
+
+.about-main-number {
+  padding: 9px 12px;
+  background: var(--about-blue);
+  color: white;
+  transform: rotate(3deg);
+  font: 500 10px var(--about-mono);
+  letter-spacing: .12em;
+}
+
+.about-main-heading {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 45px 0 55px;
+  font-size: clamp(65px,12.5vw,175px);
+  line-height: .77;
+  letter-spacing: -.105em;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.about-main-heading em {
+  color: var(--about-red);
+  font-family: var(--about-serif);
+  font-weight: 500;
+  text-transform: none;
+}
+
+.about-main-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0,1.45fr) minmax(250px,.65fr);
+  gap: clamp(45px,9vw,135px);
+  align-items: start;
+}
+
+.about-main-copy {
+  max-width: 760px;
+}
+
+.about-main-copy p {
+  margin: 0 0 23px;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.about-main-copy p:first-child {
+  max-width: 750px;
+  margin-bottom: 35px;
+  font: 500 clamp(25px,3.4vw,43px)/1.14 var(--about-serif);
+  letter-spacing: -.04em;
+}
+
+.about-main-copy strong {
+  color: var(--about-red);
+  font-weight: 800;
+  background: white;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.about-sidebar {
+  padding: 25px;
+  background: var(--about-blue);
+  color: white;
+  border: 2px solid var(--about-ink);
+  box-shadow: 9px 9px 0 var(--about-red);
+  transform: rotate(1deg);
+}
+
+.about-fact {
+  padding: 16px 0 18px;
+  border-bottom: 1px solid rgba(255,255,255,.4);
+}
+
+.about-fact:first-child { padding-top: 0; }
+
+.about-fact span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--about-yellow);
+  font: 500 10px var(--about-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.about-fact strong {
+  display: block;
+  font-size: 19px;
+  line-height: 1.25;
+  letter-spacing: -.04em;
+}
+
+.about-press { padding-top: 23px; }
+
+.about-press a {
+  display: inline-block;
+  padding: 12px 14px;
+  background: var(--about-yellow);
+  color: var(--about-blue);
+  font: 500 10px var(--about-mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background .2s, transform .2s;
+}
+
+.about-press a:hover {
+  background: var(--about-pink);
+  transform: translateY(-3px) rotate(-2deg);
+}
+
+/* SUBJECTS */
+
+.about-conversation {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(76px,10vw,150px) var(--about-gutter);
+  background: var(--about-orange);
+  color: #24100d;
+}
+
+.about-conversation::after {
+  content: "?!";
+  position: absolute;
+  top: 6%;
+  right: 5%;
+  color: rgba(255,255,255,.2);
+  font: 900 clamp(180px,28vw,390px)/.8 var(--about-sans);
+  letter-spacing: -.15em;
+  pointer-events: none;
+}
+
+.about-conversation-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 50px;
+  margin-bottom: 75px;
+}
+
+.about-conversation-header .about-section-heading {
+  margin: 22px 0 0;
+  font-size: clamp(54px,10vw,150px);
+  line-height: .82;
+  letter-spacing: -.085em;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.about-conversation-header .about-section-heading em {
+  color: white;
+  font-family: var(--about-serif);
+  font-weight: 500;
+}
+
+.about-conversation-header > p {
+  max-width: 330px;
+  margin: 0 0 7px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.about-topics {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  border-top: 2px solid rgba(36,16,13,.55);
+}
+
+.about-topic {
+  min-height: 125px;
+  padding: 22px 10px 22px 0;
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-items: start;
+  gap: 15px;
+  border-bottom: 2px solid rgba(36,16,13,.4);
+  transition: padding .25s ease, background .25s ease;
+}
+
+.about-topic:nth-child(odd) { margin-right: 35px; }
+
+.about-topic:nth-child(even) {
+  padding-left: 25px;
+  border-left: 2px solid rgba(36,16,13,.35);
+}
+
+.about-topic span {
+  padding-top: 7px;
+  font: 500 10px var(--about-mono);
+  letter-spacing: .08em;
+}
+
+.about-topic strong {
+  font-size: clamp(25px,3vw,43px);
+  line-height: 1;
+  letter-spacing: -.065em;
+  font-weight: 800;
+}
+
+.about-topic:hover {
+  padding-left: 18px;
+  background: var(--about-yellow);
+}
+
+.about-topic:nth-child(even):hover { padding-left: 40px; }
+
+/* SOURCES */
+
+.about-sources {
+  padding: 55px var(--about-gutter);
+  background: var(--about-purple);
+  color: var(--about-wine);
+}
+
+.about-sources-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+}
+
+.about-sources p {
+  max-width: 720px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.about-sources a {
+  color: var(--about-blue);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.about-sources .about-kicker {
+  flex-shrink: 0;
+  color: var(--about-wine);
+}
+
+/* FOOTER */
+
+.about-footer {
+  min-height: 82px;
+  padding: 35px var(--about-gutter);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  background: var(--about-yellow);
+  color: var(--about-blue);
+  font: 500 10px var(--about-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.about-footer a {
+  color: var(--about-blue);
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.about-footer a:hover { color: var(--about-red); }
+
+/* MOTION */
+
+@keyframes about-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes about-marquee {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes about-rise {
+  from { opacity: 0; transform: translateY(45px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes stamp-float {
+  0%,100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 -9px; rotate: 5deg; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-content-section,
+  .about-people {
+    animation: about-section-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 25%;
+  }
+
+  @keyframes about-section-in {
+    from { opacity: .65; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+  .about-host-list {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .about-host {
+    min-height: 220px;
+  }
+
+  .about-host:nth-child(n) { transform: none; }
+
+  .about-host:hover { transform: translateY(-5px); }
+
+  .about-history-header {
+    display: block;
+  }
+
+  .about-history-header > p {
+    margin-top: 28px;
+  }
+
+  .about-main-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .about-sidebar {
+    max-width: 500px;
+  }
+
+  .about-conversation-header {
+    display: block;
+  }
+
+  .about-conversation-header > p {
+    margin-top: 28px;
+  }
+
+  .about-era {
+    grid-template-columns: .35fr 1fr;
+    gap: 20px 25px;
+  }
+
+  .about-era-description { grid-column: 2; }
+
+  .about-sources-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 540px) {
+  .about-hero { min-height: 680px; }
+
+  .about-hero-title {
+    font-size: clamp(76px,20vw,120px);
+  }
+
+  .about-hero-center { padding: 55px 0 100px; }
+
+  .about-hero-stamp {
+    right: 2%;
+    bottom: -2%;
+    width: 100px;
+  }
+
+  .about-hero-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .about-hero-bottom span { text-align: left; }
+
+  .about-people-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .about-people-header > span:last-child { text-align: left; }
+
+  .about-host { min-height: 190px; }
+
+  .about-history-block {
+    padding: 28px 20px;
+  }
+
+  .about-history-header .about-section-heading {
+    font-size: clamp(55px,12vw,85px);
+  }
+
+  .about-era {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .about-era-description { grid-column: 1; }
+
+  .about-main-heading {
+    font-size: clamp(65px,15vw,95px);
+  }
+
+  .about-main-header {
+    align-items: flex-start;
+  }
+
+  .about-topics { grid-template-columns: 1fr; }
+
+  .about-topic:nth-child(odd) { margin-right: 0; }
+
+  .about-topic:nth-child(even) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .about-topic {
+    min-height: 105px;
+    grid-template-columns: 35px 1fr;
+  }
+
+  .about-topic strong { font-size: 29px; }
+
+  .about-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page *,
+  .about-page *::before,
+  .about-page *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <div data-site-navigation></div>
-  <script src="navigation.js" defer></script>
+<div data-site-navigation></div>
+<script src="navigation.js" defer></script>
 
-  <main class="about-page" id="top">
+<main class="about-page" id="top">
 
-    <header class="about-hero">
-      <img
-        class="about-hero-image"
-        src="images/jackandreid5.jpg"
-        alt=""
-        fetchpriority="high"
-      >
+  <header class="about-hero">
+    <img class="about-hero-image" src="images/jackandreid5.jpg" alt="" fetchpriority="high">
 
-      <div class="about-hero-top">
-        <span>Dance And Stuff</span>
-        <span>Established 2017</span>
+    <div class="about-hero-top">
+      <span>Dance And Stuff</span>
+      <span>Established 2017</span>
+    </div>
+
+    <div class="about-hero-center">
+      <span class="about-hero-pretitle">A conversation in progress</span>
+      <h1 class="about-hero-title">
+        <span>DANCE</span>
+        <em>and Stuff.</em>
+      </h1>
+      <div class="about-hero-stamp">
+        <div>Three hosts<strong>∞</strong>Many subjects</div>
       </div>
+    </div>
 
-      <div class="about-hero-center">
-        <span class="about-hero-pretitle">A conversation in progress</span>
-        <h1 class="about-hero-title">
-          <span>DANCE</span>
-          <em>and Stuff.</em>
-        </h1>
-        <div class="about-hero-stamp">
-          <div>Three hosts<strong>∞</strong>Many subjects</div>
-        </div>
+    <div class="about-hero-bottom">
+      <p>
+        A podcast about dance, art, movies, culture, and
+        everything else. A conversation that has been
+        going on since 2017.
+      </p>
+      <span>
+        THREE HOSTS<br>
+        MANY SUBJECTS<br>
+        ONE CONVERSATION
+      </span>
+    </div>
+  </header>
+
+  <div class="about-marquee" aria-label="Dance, art, movies, culture, and everything else">
+    <div class="about-marquee-track" aria-hidden="true">
+      <span>Dance And Stuff ✳</span>
+      <span>Movies &amp; Television ✳</span>
+      <span>Art &amp; Culture ✳</span>
+      <span>Food &amp; Feelings ✳</span>
+      <span>Everything Else ✳</span>
+      <span>Dance And Stuff ✳</span>
+      <span>Movies &amp; Television ✳</span>
+      <span>Art &amp; Culture ✳</span>
+      <span>Food &amp; Feelings ✳</span>
+      <span>Everything Else ✳</span>
+    </div>
+  </div>
+
+  <!-- HOSTS AND HISTORY -->
+
+  <section class="about-people" id="hosts">
+
+    <div class="about-people-header">
+      <div>
+        <span class="about-kicker">The people behind the conversation</span>
+        <h2>Three hosts.<br>One group chat.</h2>
       </div>
+      <span>Reid / Jack / Jeremy<br>Dance And Stuff</span>
+    </div>
 
-      <div class="about-hero-bottom">
-        <p>
-          A podcast about dance, art, movies, culture, and
-          everything else. A conversation that has been
-          going on since 2017.
-        </p>
-        <span>
-          THREE HOSTS<br>
-          MANY SUBJECTS<br>
-          ONE CONVERSATION
-        </span>
-      </div>
-    </header>
+    <div class="about-host-list">
 
-    <section class="about-hosts" id="hosts">
-      <div class="about-hosts-top">
+      <article class="about-host">
+        <span class="about-host-number">01 / HOST</span>
         <div>
-          <span class="about-kicker">The people behind the conversation</span>
-          <h2>Three hosts.<br>One group chat.</h2>
+          <h3 class="about-host-name">Reid<br><em>Bartelme</em></h3>
+          <div class="about-host-role">Original host / Artist</div>
         </div>
-        <span>Reid / Jack / Jeremy<br>Dance And Stuff</span>
-      </div>
+      </article>
 
-      <div class="about-host-list">
-        <article class="about-host">
-          <span class="about-host-number">01 / HOST</span>
-          <div>
-            <h3 class="about-host-name">Reid<br><em>Bartelme</em></h3>
-            <div class="about-host-role">Original host / Artist</div>
-          </div>
-        </article>
-
-        <article class="about-host">
-          <span class="about-host-number">02 / HOST</span>
-          <div>
-            <h3 class="about-host-name">Jack<br><em>Ferver</em></h3>
-            <div class="about-host-role">Original host / Artist</div>
-          </div>
-        </article>
-
-        <article class="about-host">
-          <span class="about-host-number">03 / HOST</span>
-          <div>
-            <h3 class="about-host-name">Jeremy<br><em>Jacob</em></h3>
-            <div class="about-host-role">Co-host / Producer</div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="about-content-section about-main" id="about">
-      <div class="about-main-header">
+      <article class="about-host">
+        <span class="about-host-number">02 / HOST</span>
         <div>
-          <span class="about-kicker">01 / What we're about</span>
-          <h2 class="about-section-heading">
-            A LITTLE<br>
-            BIT OF<br>
-            <em>EVERYTHING.</em>
-          </h2>
+          <h3 class="about-host-name">Jack<br><em>Ferver</em></h3>
+          <div class="about-host-role">Original host / Artist</div>
         </div>
-        <span class="about-main-number">EST. 2017</span>
-      </div>
+      </article>
 
-      <div class="about-main-grid">
-        <div class="about-main-copy">
-          <p>
-            Dance And Stuff is a podcast about dance and all the
-            things that happen around it — and all the things
-            that have absolutely nothing to do with it.
-          </p>
-
-          <p>
-            Created in 2017 by longtime friends Reid Bartelme
-            and Jack Ferver, the show began as a weekly
-            conversation between two artists with a shared
-            history and a seemingly inexhaustible supply of
-            opinions.
-          </p>
-
-          <p>
-            In 2022, Jeremy Jacob joined Reid as co-host and
-            producer, beginning a new chapter in the show's
-            ongoing conversation.
-          </p>
-
-          <p>
-            The subject matter is deliberately expansive.
-            Contemporary dance, ballet, choreography and
-            performance sit alongside movies, television,
-            books, food, fashion, art, relationships,
-            domestic life, and the occasional deeply
-            unnecessary digression.
-          </p>
-
-          <p>
-            The New York Times dance critic Gia Kourlas
-            described the original show as a
-            <strong>chatty and illuminating podcast</strong>,
-            comparing the experience of listening to spending
-            time with good friends.
-          </p>
-
-          <p>
-            That's still the idea: informed but informal,
-            enthusiastic but opinionated, occasionally
-            ridiculous, and always interested in what happens
-            when people who care about things talk about them.
-          </p>
-        </div>
-
-        <aside class="about-sidebar">
-          <div class="about-fact">
-            <span>The beginning</span>
-            <strong>2017</strong>
-          </div>
-          <div class="about-fact">
-            <span>The hosts</span>
-            <strong>Reid Bartelme, Jack Ferver &amp; Jeremy Jacob</strong>
-          </div>
- 
-          <div class="about-fact">
-            <span>Based around</span>
-            <strong>Dance, art, movies, food &amp; everything else</strong>
-          </div>
-          <div class="about-press">
-            <a href="https://www.nytimes.com/2020/05/05/arts/dance/reid-bartelme-jack-ferver-podcast.html" target="_blank" rel="noopener noreferrer">
-              Read the New York Times feature ↗
-            </a>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section class="about-content-section about-conversation" id="subjects">
-      <div class="about-conversation-header">
+      <article class="about-host">
+        <span class="about-host-number">03 / HOST</span>
         <div>
-          <span class="about-kicker">02 / The subject matter</span>
-          <h2 class="about-section-heading">
-            DANCE<br>
-            <em>and then</em><br>
-            SOME.
-          </h2>
+          <h3 class="about-host-name">Jeremy<br><em>Jacob</em></h3>
+          <div class="about-host-role">Co-host / Producer</div>
         </div>
-        <p>
-          No strict categories. No requirement that one
-          subject lead to another. Just the things that
-          interest us, the things we're watching, and
-          whatever we can't stop talking about.
-        </p>
-      </div>
+      </article>
 
-      <div class="about-topics">
-        <div class="about-topic"><span>01</span><strong>Dance &amp; Performance</strong></div>
-        <div class="about-topic"><span>02</span><strong>Movies &amp; Television</strong></div>
-        <div class="about-topic"><span>03</span><strong>Artists &amp; Culture</strong></div>
-        <div class="about-topic"><span>04</span><strong>Books &amp; Ideas</strong></div>
-        <div class="about-topic"><span>05</span><strong>Food &amp; Cooking</strong></div>
-        <div class="about-topic"><span>06</span><strong>Fashion &amp; Design</strong></div>
-        <div class="about-topic"><span>07</span><strong>Life &amp; Relationships</strong></div>
-        <div class="about-topic"><span>08</span><strong>And Everything Else</strong></div>
-      </div>
-    </section>
+    </div>
 
-    <section class="about-content-section about-history" id="history">
+    <div class="about-history-block" id="history">
+
       <div class="about-history-header">
         <div>
-          <span class="about-kicker">03 / Through the years</span>
+          <span class="about-kicker">The conversation keeps changing</span>
           <h2 class="about-section-heading">
             A BRIEF<br>
             <em>HISTORY.</em>
@@ -948,6 +1058,7 @@
       </div>
 
       <div class="about-timeline">
+
         <article class="about-era">
           <div class="about-era-years">2017 — 2021</div>
           <div class="about-era-title">Jack &amp; Reid</div>
@@ -989,27 +1100,150 @@
             </p>
           </div>
         </article>
-      </div>
-    </section>
 
-    <section class="about-sources">
-      <div class="about-sources-inner">
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / EVERYTHING -->
+
+  <section class="about-main about-content-section" id="about">
+
+    <div class="about-main-header">
+      <span class="about-kicker">01 / What we're about</span>
+      <span class="about-main-number">EST. 2017</span>
+    </div>
+
+    <h2 class="about-main-heading">
+      A LITTLE BIT<br>
+      OF <em>EVERYTHING.</em>
+    </h2>
+
+    <div class="about-main-grid">
+
+      <div class="about-main-copy">
         <p>
-          Read more about the origins of Dance And Stuff in
-          <a href="https://www.nytimes.com/2020/05/05/arts/dance/reid-bartelme-jack-ferver-podcast.html" target="_blank" rel="noopener noreferrer">The New York Times</a>,
-          May 5, 2020, by Gia Kourlas.
+          Dance And Stuff is a podcast about dance and all the
+          things that happen around it — and all the things
+          that have absolutely nothing to do with it.
         </p>
-        <span class="about-kicker">Dance And Stuff / 2017 — Present</span>
+
+        <p>
+          Created in 2017 by longtime friends Reid Bartelme
+          and Jack Ferver, the show began as a weekly
+          conversation between two artists with a shared
+          history and a seemingly inexhaustible supply of
+          opinions.
+        </p>
+
+        <p>
+          In 2022, Jeremy Jacob joined Reid as co-host and
+          producer, beginning a new chapter in the show's
+          ongoing conversation.
+        </p>
+
+        <p>
+          The subject matter is deliberately expansive.
+          Contemporary dance, ballet, choreography and
+          performance sit alongside movies, television,
+          books, food, fashion, art, relationships,
+          domestic life, and the occasional deeply
+          unnecessary digression.
+        </p>
+
+        <p>
+          The New York Times dance critic Gia Kourlas
+          described the original show as a
+          <strong>chatty and illuminating podcast</strong>,
+          comparing the experience of listening to spending
+          time with good friends.
+        </p>
+
+        <p>
+          That's still the idea: informed but informal,
+          enthusiastic but opinionated, occasionally
+          ridiculous, and always interested in what happens
+          when people who care about things talk about them.
+        </p>
       </div>
-    </section>
 
-    <footer class="about-footer">
-      <span>Dance And Stuff</span>
-      <a href="episodes.html">Listen to the podcast ↗</a>
-      <a href="#top">Back to top ↑</a>
-    </footer>
+      <aside class="about-sidebar">
+        <div class="about-fact">
+          <span>The beginning</span>
+          <strong>2017</strong>
+        </div>
+        <div class="about-fact">
+          <span>The hosts</span>
+          <strong>Reid Bartelme, Jack Ferver &amp; Jeremy Jacob</strong>
+        </div>
+        <div class="about-fact">
+          <span>Based around</span>
+          <strong>Dance, art, movies, food &amp; everything else</strong>
+        </div>
+        <div class="about-press">
+          <a href="https://www.nytimes.com/2020/05/05/arts/dance/reid-bartelme-jack-ferver-podcast.html" target="_blank" rel="noopener noreferrer">
+            Read the New York Times feature ↗
+          </a>
+        </div>
+      </aside>
 
-  </main>
+    </div>
+  </section>
+
+  <!-- SUBJECTS -->
+
+  <section class="about-conversation about-content-section" id="subjects">
+
+    <div class="about-conversation-header">
+      <div>
+        <span class="about-kicker">02 / The subject matter</span>
+        <h2 class="about-section-heading">
+          DANCE<br>
+          <em>and then</em><br>
+          SOME.
+        </h2>
+      </div>
+      <p>
+        No strict categories. No requirement that one
+        subject lead to another. Just the things that
+        interest us, the things we're watching, and
+        whatever we can't stop talking about.
+      </p>
+    </div>
+
+    <div class="about-topics">
+      <div class="about-topic"><span>01</span><strong>Dance &amp; Performance</strong></div>
+      <div class="about-topic"><span>02</span><strong>Movies &amp; Television</strong></div>
+      <div class="about-topic"><span>03</span><strong>Artists &amp; Culture</strong></div>
+      <div class="about-topic"><span>04</span><strong>Books &amp; Ideas</strong></div>
+      <div class="about-topic"><span>05</span><strong>Food &amp; Cooking</strong></div>
+      <div class="about-topic"><span>06</span><strong>Fashion &amp; Design</strong></div>
+      <div class="about-topic"><span>07</span><strong>Life &amp; Relationships</strong></div>
+      <div class="about-topic"><span>08</span><strong>And Everything Else</strong></div>
+    </div>
+
+  </section>
+
+  <!-- SOURCES -->
+
+  <section class="about-sources">
+    <div class="about-sources-inner">
+      <p>
+        Read more about the origins of Dance And Stuff in
+        <a href="https://www.nytimes.com/2020/05/05/arts/dance/reid-bartelme-jack-ferver-podcast.html" target="_blank" rel="noopener noreferrer">The New York Times</a>,
+        May 5, 2020, by Gia Kourlas.
+      </p>
+      <span class="about-kicker">Dance And Stuff / 2017 — Present</span>
+    </div>
+  </section>
+
+  <footer class="about-footer">
+    <span>Dance And Stuff</span>
+    <a href="episodes.html">Listen to the podcast ↗</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+</main>
 
 </body>
 </html>
