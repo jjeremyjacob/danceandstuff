@@ -1,0 +1,1459 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#244fe5">
+  <meta name="description" content="The Dance And Stuff index: movies, artists, books, television, performances, food, quotes, and eight years of conversation.">
+  <title>The Trivia Index — Dance And Stuff</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    :root {
+      --trivia-blue: #244fe5;
+      --trivia-white: #fff;
+      --trivia-yellow: #ffe500;
+      --trivia-pink: #ff7bae;
+      --trivia-rose: #ff386f;
+      --trivia-red: #e51d45;
+      --trivia-burgundy: #9e123d;
+      --trivia-oxblood: #650d35;
+      --trivia-orange: #ff5738;
+      --trivia-wine: #32101f;
+      --trivia-gutter: clamp(22px, 5vw, 76px);
+      --trivia-mono: "DM Mono", monospace;
+      --trivia-sans: "DM Sans", sans-serif;
+      --trivia-serif: "Playfair Display", Georgia, serif;
+    }
+
+    .trivia-page {
+      overflow: hidden;
+      background: var(--trivia-blue);
+      color: var(--trivia-white);
+      font-family: var(--trivia-sans);
+    }
+
+    .trivia-page * { box-sizing: border-box; }
+
+    .trivia-page a { color: inherit; }
+
+    .trivia-kicker {
+      font: 500 10px/1.4 var(--trivia-mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .trivia-section {
+      position: relative;
+      padding: clamp(76px, 10vw, 150px) var(--trivia-gutter);
+      scroll-margin-top: 90px;
+    }
+
+    .trivia-section-number {
+      display: block;
+      margin-bottom: 22px;
+      font: 500 11px var(--trivia-mono);
+      letter-spacing: .12em;
+    }
+
+    .trivia-heading {
+      margin: 0;
+      font-size: clamp(54px, 10vw, 150px);
+      line-height: .82;
+      letter-spacing: -.085em;
+      font-weight: 800;
+    }
+
+    .trivia-intro {
+      max-width: 600px;
+      margin: 28px 0 0;
+      font-size: clamp(16px, 1.6vw, 21px);
+      line-height: 1.55;
+    }
+
+.trivia-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: min(850px, calc(100svh - 78px));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(54px, 8vw, 110px) var(--trivia-gutter) 42px;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(233, 104, 75, 0.28) 0%,
+      rgba(240, 113, 113, 0.18) 15%,
+      rgba(231, 71, 106, 0.2) 100%
+    ),
+    url("images/jackandreid15.jpg") center center / cover no-repeat;
+}
+
+.trivia-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+    .trivia-hero-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font: 500 10px var(--trivia-mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .trivia-hero-title {
+      max-width: 1250px;
+      margin: 90px 0 40px;
+      font-size: clamp(76px, 17vw, 250px);
+      line-height: .73;
+      letter-spacing: -.105em;
+      font-weight: 800;
+    }
+
+    .trivia-hero-title span {
+      display: block;
+      color: var(--trivia-yellow);
+      font-family: var(--trivia-serif);
+      font-weight: 500;
+      font-style: italic;
+      letter-spacing: -.09em;
+    }
+
+    .trivia-hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      border-top: 1px solid rgba(255,255,255,.4);
+      padding-top: 20px;
+    }
+
+    .trivia-hero-bottom p {
+      max-width: 430px;
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .trivia-hero-index {
+      font: 500 10px var(--trivia-mono);
+      letter-spacing: .1em;
+      text-align: right;
+    }
+
+    .trivia-jump {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      padding: 0 var(--trivia-gutter);
+      background: var(--trivia-wine);
+      scrollbar-width: none;
+      border-bottom: 1px solid rgba(255,255,255,.2);
+    }
+
+    .trivia-jump::-webkit-scrollbar { display: none; }
+
+    .trivia-jump a {
+      flex: 0 0 auto;
+      padding: 17px 16px;
+      color: white;
+      text-decoration: none;
+      font: 500 9px var(--trivia-mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      opacity: .7;
+      transition: opacity .2s, color .2s;
+    }
+
+    .trivia-jump a:hover {
+      opacity: 1;
+      color: var(--trivia-yellow);
+    }
+
+    /* OVERVIEW */
+
+    .trivia-overview {
+      background: var(--trivia-orange);
+      color: var(--trivia-wine);
+    }
+
+    .trivia-overview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 30px;
+      margin-bottom: 65px;
+    }
+
+    .trivia-overview-header h2 {
+      max-width: 850px;
+      margin: 0;
+      font-size: clamp(44px, 8vw, 108px);
+      line-height: .9;
+      letter-spacing: -.075em;
+    }
+
+    .trivia-overview-header h2 em {
+      font-family: var(--trivia-serif);
+      font-weight: 500;
+    }
+
+    .trivia-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(50,16,31,.45);
+      border-left: 1px solid rgba(50,16,31,.45);
+    }
+
+    .trivia-stat {
+      min-height: 190px;
+      padding: 22px;
+      border-right: 1px solid rgba(50,16,31,.45);
+      border-bottom: 1px solid rgba(50,16,31,.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .trivia-stat strong {
+      font-size: clamp(40px, 6vw, 82px);
+      line-height: .9;
+      letter-spacing: -.08em;
+      font-weight: 800;
+    }
+
+    .trivia-stat span {
+      font: 500 10px var(--trivia-mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .trivia-overview-note {
+      margin-top: 25px;
+      font-size: 12px;
+      line-height: 1.5;
+      opacity: .8;
+    }
+
+    /* MOVIES */
+
+    .trivia-movies {
+      background: var(--trivia-oxblood);
+    }
+
+    .trivia-movies .trivia-heading {
+      color: var(--trivia-pink);
+    }
+
+    .trivia-movie-feature {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: end;
+      gap: 35px;
+      margin: 65px 0 75px;
+      padding-bottom: 35px;
+      border-bottom: 1px solid rgba(255,255,255,.35);
+    }
+
+    .trivia-movie-feature .feature-title {
+      font-family: var(--trivia-serif);
+      font-size: clamp(55px, 10vw, 145px);
+      line-height: .85;
+      letter-spacing: -.07em;
+    }
+
+    .trivia-movie-feature .feature-count {
+      text-align: right;
+      font: 500 12px var(--trivia-mono);
+      letter-spacing: .08em;
+    }
+
+    .trivia-movie-feature .feature-count strong {
+      display: block;
+      color: var(--trivia-yellow);
+      font: 800 clamp(70px, 11vw, 145px)/.9 var(--trivia-sans);
+      letter-spacing: -.09em;
+    }
+
+    .trivia-ranked-list {
+      border-top: 1px solid rgba(255,255,255,.35);
+    }
+
+    .trivia-ranked-row {
+      display: grid;
+      grid-template-columns: 55px 1fr auto;
+      gap: 20px;
+      align-items: baseline;
+      padding: 17px 0;
+      border-bottom: 1px solid rgba(255,255,255,.25);
+    }
+
+    .trivia-ranked-row .rank {
+      font: 500 10px var(--trivia-mono);
+      opacity: .65;
+    }
+
+    .trivia-ranked-row .name {
+      font-size: clamp(17px, 2.5vw, 29px);
+      letter-spacing: -.04em;
+    }
+
+    .trivia-ranked-row .count {
+      color: var(--trivia-pink);
+      font: 500 11px var(--trivia-mono);
+      white-space: nowrap;
+    }
+
+    /* PEOPLE */
+
+    .trivia-people {
+      background: var(--trivia-pink);
+      color: var(--trivia-wine);
+    }
+
+    .trivia-people .trivia-heading {
+      max-width: 900px;
+    }
+
+    .trivia-people-intro {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      align-items: end;
+      margin-bottom: 60px;
+    }
+
+    .trivia-people-intro p {
+      max-width: 390px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .trivia-people-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-bottom: 2px;
+    }
+
+    .trivia-person-lead {
+      min-height: 330px;
+      padding: 28px;
+      background: var(--trivia-blue);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .trivia-person-lead:nth-child(2) {
+      background: var(--trivia-red);
+    }
+
+    .trivia-person-lead .person-name {
+      max-width: 550px;
+      font-size: clamp(38px, 6vw, 85px);
+      font-weight: 800;
+      line-height: .88;
+      letter-spacing: -.08em;
+    }
+
+    .trivia-person-lead .person-count {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      font: 500 10px var(--trivia-mono);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .trivia-person-lead .person-count strong {
+      font: 800 60px/.8 var(--trivia-sans);
+      letter-spacing: -.08em;
+    }
+
+    .trivia-people-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0 40px;
+      border-top: 1px solid rgba(50,16,31,.4);
+    }
+
+    .trivia-people-list .trivia-ranked-row {
+      border-color: rgba(50,16,31,.3);
+    }
+
+    .trivia-people-list .count { color: var(--trivia-burgundy); }
+
+    /* BOOKS */
+
+    .trivia-books {
+      background: var(--trivia-yellow);
+      color: var(--trivia-wine);
+    }
+
+    .trivia-books-header {
+      display: grid;
+      grid-template-columns: 1fr .7fr;
+      gap: 35px;
+      align-items: end;
+      margin-bottom: 70px;
+    }
+
+    .trivia-books-header .trivia-heading {
+      font-family: var(--trivia-serif);
+      font-weight: 500;
+      font-style: italic;
+      letter-spacing: -.09em;
+    }
+
+    .trivia-books-header p {
+      max-width: 360px;
+      margin: 0 0 8px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .trivia-book-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid rgba(50,16,31,.45);
+      border-left: 1px solid rgba(50,16,31,.45);
+    }
+
+    .trivia-book {
+      min-height: 150px;
+      padding: 22px;
+      border-right: 1px solid rgba(50,16,31,.45);
+      border-bottom: 1px solid rgba(50,16,31,.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background .2s;
+    }
+
+    .trivia-book:hover {
+      background: rgba(255,255,255,.35);
+    }
+
+    .trivia-book .book-title {
+      font: 600 clamp(20px, 3vw, 34px)/1.05 var(--trivia-serif);
+      letter-spacing: -.035em;
+    }
+
+    .trivia-book .book-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 20px;
+      font: 500 10px var(--trivia-mono);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    /* TV */
+
+    .trivia-tv {
+      background: var(--trivia-red);
+    }
+
+    .trivia-tv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .trivia-tv-header .trivia-heading {
+      color: var(--trivia-yellow);
+    }
+
+    .trivia-tv-header p {
+      max-width: 300px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .trivia-tv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+    }
+
+    .trivia-tv-item {
+      min-height: 175px;
+      padding: 20px;
+      background: var(--trivia-wine);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background .2s, color .2s;
+    }
+
+    .trivia-tv-item:nth-child(3n + 2) {
+      background: var(--trivia-burgundy);
+    }
+
+    .trivia-tv-item:hover {
+      background: var(--trivia-yellow);
+      color: var(--trivia-wine);
+    }
+
+    .trivia-tv-item .tv-number {
+      font: 500 10px var(--trivia-mono);
+      opacity: .7;
+    }
+
+    .trivia-tv-item .tv-name {
+      font-size: clamp(18px, 2.4vw, 30px);
+      font-weight: 700;
+      line-height: .98;
+      letter-spacing: -.05em;
+    }
+
+    .trivia-tv-item .tv-count {
+      margin-top: 18px;
+      font: 500 10px var(--trivia-mono);
+      text-transform: uppercase;
+    }
+
+    /* PERFORMANCES */
+
+    .trivia-performances {
+      background: var(--trivia-wine);
+    }
+
+    .trivia-performances .trivia-heading {
+      color: var(--trivia-orange);
+    }
+
+    .trivia-performance-layout {
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: 60px;
+      margin-top: 75px;
+    }
+
+    .trivia-performance-aside {
+      position: relative;
+      min-height: 450px;
+      padding: 25px;
+      background: var(--trivia-orange);
+      color: var(--trivia-wine);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .trivia-performance-aside strong {
+      font: 800 clamp(80px, 12vw, 160px)/.8 var(--trivia-sans);
+      letter-spacing: -.1em;
+    }
+
+    .trivia-performance-aside span {
+      font: 500 10px var(--trivia-mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .trivia-performance-list {
+      border-top: 1px solid rgba(255,255,255,.3);
+    }
+
+    .trivia-performance-list .trivia-ranked-row {
+      padding: 18px 0;
+    }
+
+    .trivia-performance-list .name {
+      font-family: var(--trivia-serif);
+      font-size: clamp(20px, 3vw, 34px);
+      font-weight: 500;
+    }
+
+    .trivia-performance-list .count { color: var(--trivia-orange); }
+
+    /* FOOD */
+
+    .trivia-food {
+      background: var(--trivia-rose);
+      color: var(--trivia-wine);
+    }
+
+    .trivia-food-header {
+      display: grid;
+      grid-template-columns: 1fr .7fr;
+      align-items: end;
+      gap: 35px;
+      margin-bottom: 70px;
+    }
+
+    .trivia-food-header .trivia-heading {
+      color: var(--trivia-yellow);
+    }
+
+    .trivia-food-header p {
+      max-width: 350px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .trivia-food-numbers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-bottom: 55px;
+    }
+
+    .trivia-food-number {
+      min-height: 210px;
+      padding: 25px;
+      background: var(--trivia-wine);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .trivia-food-number strong {
+      font-size: clamp(65px, 10vw, 130px);
+      line-height: .8;
+      letter-spacing: -.1em;
+    }
+
+    .trivia-food-number span {
+      font: 500 10px var(--trivia-mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .trivia-recipe-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0 35px;
+      border-top: 1px solid rgba(50,16,31,.45);
+    }
+
+    .trivia-recipe {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 15px;
+      align-items: baseline;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(50,16,31,.35);
+    }
+
+    .trivia-recipe .recipe-name {
+      font-size: clamp(16px, 2vw, 23px);
+      letter-spacing: -.04em;
+    }
+
+    .trivia-recipe .recipe-count {
+      font: 500 10px var(--trivia-mono);
+      white-space: nowrap;
+    }
+
+    /* QUOTES */
+
+    .trivia-quotes {
+      background: var(--trivia-blue);
+      padding-top: clamp(100px, 14vw, 190px);
+      padding-bottom: clamp(100px, 14vw, 190px);
+    }
+
+    .trivia-quotes-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      align-items: end;
+      margin-bottom: 70px;
+    }
+
+    .trivia-quotes-header .trivia-heading {
+      color: var(--trivia-yellow);
+    }
+
+    .trivia-quotes-header p {
+      max-width: 270px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .trivia-quote-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+    }
+
+    .trivia-quote {
+      min-height: 300px;
+      padding: clamp(25px, 4vw, 55px);
+      background: var(--trivia-burgundy);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .trivia-quote:nth-child(2) {
+      background: var(--trivia-orange);
+      color: var(--trivia-wine);
+    }
+
+    .trivia-quote:nth-child(3) {
+      background: var(--trivia-pink);
+      color: var(--trivia-wine);
+    }
+
+    .trivia-quote:nth-child(4) {
+      background: var(--trivia-wine);
+    }
+
+    .trivia-quote blockquote {
+      margin: 0;
+      font: 500 clamp(27px, 4vw, 55px)/1.08 var(--trivia-serif);
+      letter-spacing: -.04em;
+    }
+
+    .trivia-quote cite {
+      margin-top: 35px;
+      font: 500 10px var(--trivia-mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-style: normal;
+    }
+
+    /* HISTORY */
+
+    .trivia-history {
+      background: var(--trivia-yellow);
+      color: var(--trivia-wine);
+    }
+
+    .trivia-history-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      align-items: end;
+      margin-bottom: 80px;
+    }
+
+    .trivia-history-header .trivia-heading {
+      max-width: 800px;
+    }
+
+    .trivia-history-header p {
+      max-width: 260px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .trivia-timeline {
+      border-top: 1px solid rgba(50,16,31,.5);
+    }
+
+    .trivia-era {
+      display: grid;
+      grid-template-columns: .45fr 1fr 1.2fr;
+      gap: 35px;
+      padding: 40px 0;
+      border-bottom: 1px solid rgba(50,16,31,.5);
+    }
+
+    .trivia-era-years {
+      font: 500 12px var(--trivia-mono);
+    }
+
+    .trivia-era-title {
+      font: 600 clamp(25px, 4vw, 48px)/.95 var(--trivia-serif);
+      letter-spacing: -.04em;
+    }
+
+    .trivia-era-description {
+      max-width: 480px;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .trivia-era-description p { margin: 0; }
+
+    /* SEARCH */
+
+    .trivia-search-section {
+      padding: 55px var(--trivia-gutter);
+      background: var(--trivia-wine);
+    }
+
+    .trivia-search-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .trivia-search-row label {
+      font: 500 10px var(--trivia-mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .trivia-search {
+      width: min(520px, 100%);
+      padding: 14px 0;
+      border: 0;
+      border-bottom: 1px solid rgba(255,255,255,.6);
+      border-radius: 0;
+      outline: none;
+      background: transparent;
+      color: white;
+      font: 500 18px var(--trivia-sans);
+    }
+
+    .trivia-search::placeholder { color: rgba(255,255,255,.55); }
+
+    .trivia-search-results {
+      display: none;
+      margin-top: 25px;
+      border-top: 1px solid rgba(255,255,255,.3);
+    }
+
+    .trivia-search-results.active { display: block; }
+
+    .trivia-search-result {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255,255,255,.2);
+      font-size: 14px;
+    }
+
+    .trivia-search-result small {
+      font: 500 9px var(--trivia-mono);
+      text-transform: uppercase;
+      opacity: .7;
+    }
+
+    .trivia-no-results {
+      padding: 18px 0;
+      font-size: 14px;
+      opacity: .7;
+    }
+
+    .trivia-footer {
+      padding: 35px var(--trivia-gutter);
+      background: var(--trivia-wine);
+      border-top: 1px solid rgba(255,255,255,.2);
+      display: flex;
+      justify-content: space-between;
+      gap: 25px;
+      align-items: center;
+      font: 500 9px var(--trivia-mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .trivia-footer a { text-decoration: none; }
+
+    .trivia-footer a:hover { color: var(--trivia-yellow); }
+
+    @media (max-width: 800px) {
+      .trivia-stats { grid-template-columns: repeat(2, 1fr); }
+      .trivia-stat { min-height: 145px; }
+      .trivia-movie-feature { grid-template-columns: 1fr; }
+      .trivia-movie-feature .feature-count { text-align: left; }
+      .trivia-people-top { grid-template-columns: 1fr; }
+      .trivia-people-list { grid-template-columns: 1fr; }
+      .trivia-books-header,
+      .trivia-food-header { grid-template-columns: 1fr; }
+      .trivia-tv-grid { grid-template-columns: repeat(2, 1fr); }
+      .trivia-performance-layout { grid-template-columns: 1fr; }
+      .trivia-performance-aside { min-height: 260px; }
+      .trivia-era { grid-template-columns: .35fr 1fr; }
+      .trivia-era-description { grid-column: 2; }
+    }
+
+    @media (max-width: 540px) {
+      .trivia-hero { min-height: 650px; }
+      .trivia-hero-title { font-size: clamp(76px, 20vw, 120px); }
+      .trivia-hero-bottom { align-items: start; flex-direction: column; }
+      .trivia-hero-index { text-align: left; }
+      .trivia-overview-header,
+      .trivia-people-intro,
+      .trivia-tv-header,
+      .trivia-quotes-header,
+      .trivia-history-header {
+        flex-direction: column;
+      }
+      .trivia-book-list { grid-template-columns: 1fr; }
+      .trivia-tv-grid { grid-template-columns: 1fr 1fr; }
+      .trivia-tv-item { min-height: 140px; }
+      .trivia-food-numbers { grid-template-columns: 1fr 1fr; }
+      .trivia-food-number { min-height: 145px; padding: 16px; }
+      .trivia-recipe-list { grid-template-columns: 1fr; }
+      .trivia-quote-grid { grid-template-columns: 1fr; }
+      .trivia-quote { min-height: 240px; }
+      .trivia-era { grid-template-columns: 1fr; gap: 15px; }
+      .trivia-era-description { grid-column: auto; }
+      .trivia-ranked-row { grid-template-columns: 35px 1fr auto; gap: 10px; }
+      .trivia-search-row { align-items: stretch; flex-direction: column; }
+      .trivia-footer { align-items: start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .trivia-page * { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div data-site-navigation></div>
+  <script src="navigation.js" defer></script>
+
+  <main class="trivia-page">
+
+    <header class="trivia-hero">
+      <div class="trivia-hero-top">
+        <span>Dance And Stuff</span>
+        <span>2017 — Present</span>
+      </div>
+
+      <h1 class="trivia-hero-title">
+        THE
+        <span>trivia</span>
+        INDEX
+      </h1>
+
+      <div class="trivia-hero-bottom">
+        <p>
+          Eight years of conversations, digressions, enthusiasms,
+          obsessions, arguments, recipes, performances, and movies.
+          A living catalogue of things discussed on Dance And Stuff.
+        </p>
+        <div class="trivia-hero-index">
+          THE ARCHIVE<br>
+          454 EPISODES<br>
+          8 YEARS
+        </div>
+      </div>
+    </header>
+
+    <nav class="trivia-jump" aria-label="Index sections">
+      <a href="#overview">Overview</a>
+      <a href="#movies">Movies</a>
+      <a href="#people">People</a>
+      <a href="#books">Books</a>
+      <a href="#television">TV</a>
+      <a href="#performances">Performances</a>
+      <a href="#food">Food</a>
+      <a href="#quotes">Quotes</a>
+      <a href="#history">History</a>
+    </nav>
+
+    <section class="trivia-section trivia-overview" id="overview">
+      <div class="trivia-overview-header">
+        <div>
+          <span class="trivia-section-number">00 / The big picture</span>
+          <h2>A lot of things have been <em>discussed.</em></h2>
+        </div>
+        <span class="trivia-kicker">The numbers, so far</span>
+      </div>
+
+      <div class="trivia-stats">
+        <div class="trivia-stat">
+          <strong>454</strong>
+          <span>Episodes</span>
+        </div>
+        <div class="trivia-stat">
+          <strong>8</strong>
+          <span>Years</span>
+        </div>
+        <div class="trivia-stat">
+          <strong>1,725</strong>
+          <span>Films discussed</span>
+        </div>
+        <div class="trivia-stat">
+          <strong>2,292</strong>
+          <span>Performances referenced</span>
+        </div>
+        <div class="trivia-stat">
+          <strong>614</strong>
+          <span>TV shows</span>
+        </div>
+        <div class="trivia-stat">
+          <strong>473</strong>
+          <span>Books</span>
+        </div>
+        <div class="trivia-stat">
+          <strong>2,075</strong>
+          <span>Food items</span>
+        </div>
+        <div class="trivia-stat">
+          <strong>388</strong>
+          <span>Quotes collected</span>
+        </div>
+      </div>
+      <p class="trivia-overview-note">Archive totals reflect the source site's published counts.</p>
+    </section>
+
+    <section class="trivia-section trivia-movies" id="movies">
+      <span class="trivia-section-number">01 / The movie list</span>
+      <h2 class="trivia-heading">CINEMA<br>OBSESSION.</h2>
+      <p class="trivia-intro">
+        The films that keep coming back. From melodrama to horror,
+        from the canon to the deeply questionable.
+      </p>
+
+      <div class="trivia-movie-feature">
+        <div class="feature-title">Melancholia</div>
+        <div class="feature-count">
+          MOST DISCUSSED FILM
+          <strong>36×</strong>
+          LARS VON TRIER
+        </div>
+      </div>
+
+      <div class="trivia-ranked-list" id="movie-list"></div>
+    </section>
+
+    <section class="trivia-section trivia-people" id="people">
+      <div class="trivia-people-intro">
+        <div>
+          <span class="trivia-section-number">02 / Who they talk about</span>
+          <h2 class="trivia-heading">PEOPLE<br>OF INTEREST.</h2>
+        </div>
+        <p>
+          Artists, dancers, actors, writers, politicians, chefs,
+          and recurring presences in the Dance And Stuff universe.
+        </p>
+      </div>
+
+      <div class="trivia-people-top">
+        <article class="trivia-person-lead">
+          <span class="trivia-kicker">01 / Most mentioned</span>
+          <div class="person-name">Pam<br>Tanowitz</div>
+          <div class="person-count"><span>Mentions</span><strong>181×</strong></div>
+        </article>
+        <article class="trivia-person-lead">
+          <span class="trivia-kicker">02 / Second most mentioned</span>
+          <div class="person-name">Harriet<br>Jung</div>
+          <div class="person-count"><span>Mentions</span><strong>135×</strong></div>
+        </article>
+      </div>
+
+      <div class="trivia-people-list" id="people-list"></div>
+    </section>
+
+    <section class="trivia-section trivia-books" id="books">
+      <div class="trivia-books-header">
+        <div>
+          <span class="trivia-section-number">03 / The reading list</span>
+          <h2 class="trivia-heading">READING<br>MATTER.</h2>
+        </div>
+        <p>
+          Four hundred and seventy-three books have entered the
+          conversation. These are the most frequently mentioned.
+        </p>
+      </div>
+
+      <div class="trivia-book-list" id="book-list"></div>
+    </section>
+
+    <section class="trivia-section trivia-tv" id="television">
+      <div class="trivia-tv-header">
+        <div>
+          <span class="trivia-section-number">04 / Television</span>
+          <h2 class="trivia-heading">ON THE<br>SMALL SCREEN.</h2>
+        </div>
+        <p>
+          Prestige television, reality television, old favorites,
+          new obsessions. The shows that made it into the room.
+        </p>
+      </div>
+
+      <div class="trivia-tv-grid" id="tv-list"></div>
+    </section>
+
+    <section class="trivia-section trivia-performances" id="performances">
+      <span class="trivia-section-number">05 / The performance index</span>
+      <h2 class="trivia-heading">LIVE<br>AND IN PERSON.</h2>
+      <p class="trivia-intro">
+        Dance, theatre, music, and performance. A catalogue of
+        things seen, remembered, and returned to.
+      </p>
+
+      <div class="trivia-performance-layout">
+        <aside class="trivia-performance-aside">
+          <span>Performances referenced</span>
+          <strong>2,292</strong>
+          <span>A record of what happened onstage</span>
+        </aside>
+        <div class="trivia-performance-list" id="performance-list"></div>
+      </div>
+    </section>
+
+    <section class="trivia-section trivia-food" id="food">
+      <div class="trivia-food-header">
+        <div>
+          <span class="trivia-section-number">06 / The food index</span>
+          <h2 class="trivia-heading">FOOD<br>FOR THOUGHT.</h2>
+        </div>
+        <p>
+          Recipes, restaurants, ingredients, cravings, and the
+          ongoing business of deciding what to eat.
+        </p>
+      </div>
+
+      <div class="trivia-food-numbers">
+        <div class="trivia-food-number">
+          <strong>2,075</strong>
+          <span>Food items mentioned</span>
+        </div>
+        <div class="trivia-food-number">
+          <strong>172</strong>
+          <span>Recipes mentioned and made</span>
+        </div>
+      </div>
+
+      <div class="trivia-recipe-list" id="recipe-list"></div>
+    </section>
+
+    <section class="trivia-section trivia-quotes" id="quotes">
+      <div class="trivia-quotes-header">
+        <div>
+          <span class="trivia-section-number">07 / The quote archive</span>
+          <h2 class="trivia-heading">WORDS<br>TO LIVE BY.</h2>
+        </div>
+        <p>
+          Things said in the course of conversation.
+          Some wise. Some less so. All recorded.
+        </p>
+      </div>
+
+      <div class="trivia-quote-grid">
+        <article class="trivia-quote">
+          <blockquote>“I want to be a responsible hater.”</blockquote>
+          <cite>Reid / Episode 345</cite>
+        </article>
+        <article class="trivia-quote">
+          <blockquote>“When I saw my skeleton? Not good.”</blockquote>
+          <cite>Jeremy / Episode 452</cite>
+        </article>
+        <article class="trivia-quote">
+          <blockquote>“Fugue state realness, honey.”</blockquote>
+          <cite>Jack / Episode 176</cite>
+        </article>
+        <article class="trivia-quote">
+          <blockquote>“The beautiful time between emails.”</blockquote>
+          <cite>Jeremy / Episode 450</cite>
+        </article>
+      </div>
+    </section>
+
+
+    <section class="trivia-search-section">
+      <div class="trivia-search-row">
+        <label for="trivia-search">Search this index</label>
+        <input
+          class="trivia-search"
+          id="trivia-search"
+          type="search"
+          placeholder="Try a title, person, book, or show..."
+          autocomplete="off"
+        >
+      </div>
+      <div class="trivia-search-results" id="trivia-search-results" aria-live="polite"></div>
+    </section>
+
+    <footer class="trivia-footer">
+      <span>Dance And Stuff / The Trivia Index</span>
+      <a href="mailto:withdanceandstuff@gmail.com">Get in touch</a>
+      <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">Back to top ↑</a>
+    </footer>
+
+  </main>
+
+  <script>
+    const movieData = [
+      ["Showgirls", 27],
+      ["Suspiria", 25],
+      ["Black Swan", 24],
+      ["Death Becomes Her", 23],
+      ["Men Don't Leave", 23],
+      ["Batman Returns", 21],
+      ["Dune (2021)", 21],
+      ["West Side Story", 20],
+      ["The Zone of Interest", 19],
+      ["Alien", 18],
+      ["Little Women (2019)", 17],
+      ["Phantom Thread", 17],
+      ["Star Wars", 16],
+      ["Under the Skin", 16],
+      ["Elle", 15],
+      ["Mommie Dearest", 15],
+      ["Possession", 15],
+      ["The Talented Mr. Ripley", 15],
+      ["Wicked", 15],
+      ["Call Me by Your Name", 14],
+      ["Challengers", 14],
+      ["The Color Purple", 14],
+      ["Aquaman", 13],
+      ["Baby Boom", 13],
+      ["Barbie", 13],
+      ["Edward Scissorhands", 13],
+      ["La La Land", 13],
+      ["Opening Night", 13],
+      ["Oppenheimer", 13],
+      ["Poor Things", 13],
+      ["Return to Oz", 13]
+    ];
+
+    const peopleData = [
+      ["Justin Peck", 121],
+      ["Russell Janzen", 121],
+      ["Merce Cunningham", 112],
+      ["James Whiteside", 100],
+      ["George Balanchine", 91],
+      ["Martha Graham", 89],
+      ["Claire Saffitz", 80],
+      ["Donald Trump", 76],
+      ["Parker Posey", 59],
+      ["Meryl Streep", 55],
+      ["Madonna", 54],
+      ["Nicole Kidman", 54],
+      ["Kyle Abraham", 52],
+      ["Mark Morris", 52],
+      ["Trisha Brown", 52],
+      ["Sara Mearns", 51],
+      ["Jerome Robbins", 50],
+      ["Stuart Singer", 47]
+    ];
+
+    const bookData = [
+      ["Blood Memory", "Martha Graham", 13],
+      ["Feelings Are Facts: A Life", "Yvonne Rainer", 10],
+      ["My Brilliant Friend", "Elena Ferrante", 10],
+      ["Dessert Person", "Claire Saffitz", 8],
+      ["The Artist's Way", "Julia Cameron", 7],
+      ["Flowers in the Attic", "V. C. Andrews", 6],
+      ["His Dark Materials", "Philip Pullman", 6],
+      ["The Work of Art", "Adam Moss", 6],
+      ["Chance and Circumstance", "Carolyn Brown", 4],
+      ["Gender Trouble", "Judith Butler", 4],
+      ["I.M.: A Memoir", "Isaac Mizrahi", 4],
+      ["The Power of Myth", "Joseph Campbell", 4],
+      ["A Feather on the Breath of God", "Sigrid Nunez", 3],
+      ["Anne of Green Gables", "L. M. Montgomery", 3],
+      ["Call Me by Your Name", "Andre Aciman", 3],
+      ["Cruising Utopia", "Jose Esteban Munoz", 3],
+      ["Dancing on My Grave", "Gelsey Kirkland", 3],
+      ["Jane Eyre", "Charlotte Brontë", 3],
+      ["Madame Bovary", "Gustave Flaubert", 3],
+      ["Tenderheart", "Hetty McKinnon", 3],
+      ["The Art of Cruelty", "Maggie Nelson", 3],
+      ["The Bell Jar", "Sylvia Plath", 3],
+      ["The Year of Magical Thinking", "Joan Didion", 3],
+      ["Walden", "Henry David Thoreau", 3],
+      ["Apollo's Angels", "Jennifer Homans", 2],
+      ["Bridge to Terabithia", "Katherine Paterson", 2],
+      ["Drawing Down the Moon", "Margot Adler", 2],
+      ["Errand into the Maze", "Deborah Jowitt", 2],
+      ["Ghostly Matters", "Avery Gordon", 2],
+      ["Harry Potter (series)", "J. K. Rowling", 2]
+    ];
+
+    const tvData = [
+      ["The Great British Bake Off", 41],
+      ["And Just Like That", 32],
+      ["Project Runway", 32],
+      ["The White Lotus", 30],
+      ["RuPaul's Drag Race", 26],
+      ["Twin Peaks", 26],
+      ["Big Little Lies", 24],
+      ["Dynasty", 23],
+      ["My Brilliant Friend", 23],
+      ["Succession", 23],
+      ["The Crown", 23],
+      ["Sex and the City", 21],
+      ["The Gilded Age", 20],
+      ["Girls", 19],
+      ["The Handmaid's Tale", 19],
+      ["Twin Peaks: The Return", 19],
+      ["Broad City", 17],
+      ["Game of Thrones", 16],
+      ["Saturday Night Live", 16],
+      ["Search Party", 16],
+      ["So You Think You Can Dance", 16],
+      ["Watchmen", 16],
+      ["Euphoria", 14],
+      ["PEN15", 14],
+      ["Andor", 12],
+      ["Dancing with the Stars", 12],
+      ["Hacks", 11],
+      ["Friends", 10],
+      ["Love Is Blind", 10],
+      ["Pee-wee's Playhouse", 10],
+      ["Schitt's Creek", 10],
+      ["Stranger Things", 10],
+      ["The Morning Show", 10]
+    ];
+
+    const performanceData = [
+      ["The Nutcracker", 47],
+      ["Stravinsky Violin Concerto", 25],
+      ["Swan Lake", 25],
+      ["Serenade", 24],
+      ["Sleeping Beauty", 22],
+      ["Giselle", 20],
+      ["Goldberg Variations", 17],
+      ["Four Quartets", 16],
+      ["Peter Pan", 16],
+      ["Romeo and Juliet", 16],
+      ["Agon", 15],
+      ["Cats", 15],
+      ["Illinois", 15],
+      ["Rodeo", 14],
+      ["Rumble Ghost", 13],
+      ["West Side Story", 13],
+      ["Dances at a Gathering", 12],
+      ["Rite of Spring", 12],
+      ["Song of Songs", 12],
+      ["Bartók Ballet", 11],
+      ["Everything is Imaginable", 11]
+    ];
+
+    const recipeData = [
+      ["Chicken pot pie", 7],
+      ["Claire Saffitz strawberries video", 6],
+      ["Alison Roman chickpea stew", 5],
+      ["Alison Roman dilly bean soup", 5],
+      ["Claire de Boer's brown bread", 4],
+      ["Claire Saffitz tahini halva blondies", 4],
+      ["Olive oil chocolate cake", 4],
+      ["Pumpkin pie", 4],
+      ["Alison Roman soup", 3],
+      ["Andy Baraghani pumpkin cake", 3],
+      ["Banana bread", 3],
+      ["Bon Appétit meatballs", 3],
+      ["Cranberry tart", 3],
+      ["Japanese jiggle cheesecake", 3],
+      ["Melissa Clark red lentil soup", 3],
+      ["Strawberry cake", 3]
+    ];
+
+    const searchableData = [
+      ...movieData.map(([name, count]) => ({ name, detail: count + " mentions", category: "Movie" })),
+      { name: "Melancholia", detail: "36 mentions", category: "Movie" },
+      ...peopleData.map(([name, count]) => ({ name, detail: count + " mentions", category: "Person" })),
+      { name: "Pam Tanowitz", detail: "181 mentions", category: "Person" },
+      { name: "Harriet Jung", detail: "135 mentions", category: "Person" },
+      ...bookData.map(([name, author, count]) => ({ name, detail: author + " · " + count + " mentions", category: "Book" })),
+      ...tvData.map(([name, count]) => ({ name, detail: count + " mentions", category: "TV" })),
+      ...performanceData.map(([name, count]) => ({ name, detail: count + " mentions", category: "Performance" })),
+      ...recipeData.map(([name, count]) => ({ name, detail: count + " mentions", category: "Food" }))
+    ];
+
+    function renderRanked(targetId, data, start = 2) {
+      const target = document.getElementById(targetId);
+      target.innerHTML = data.map(([name, count], index) => `
+        <div class="trivia-ranked-row">
+          <span class="rank">${String(index + start).padStart(2, "0")}</span>
+          <span class="name">${name}</span>
+          <span class="count">${count}×</span>
+        </div>
+      `).join("");
+    }
+
+    function renderBooks() {
+      document.getElementById("book-list").innerHTML = bookData.map(([title, author, count], index) => `
+        <article class="trivia-book">
+          <span class="trivia-kicker">${String(index + 1).padStart(2, "0")} / Book</span>
+          <div class="book-title">${title}</div>
+          <div class="book-meta">
+            <span>${author}</span>
+            <span>${count}×</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderTV() {
+      document.getElementById("tv-list").innerHTML = tvData.map(([name, count], index) => `
+        <article class="trivia-tv-item">
+          <span class="tv-number">${String(index + 1).padStart(2, "0")}</span>
+          <div class="tv-name">${name}</div>
+          <span class="tv-count">${count} mentions</span>
+        </article>
+      `).join("");
+    }
+
+    function renderRecipes() {
+      document.getElementById("recipe-list").innerHTML = recipeData.map(([name, count]) => `
+        <div class="trivia-recipe">
+          <span class="recipe-name">${name}</span>
+          <span class="recipe-count">${count}×</span>
+        </div>
+      `).join("");
+    }
+
+    renderRanked("movie-list", movieData);
+    renderRanked("people-list", peopleData, 3);
+    renderRanked("performance-list", performanceData, 1);
+    renderBooks();
+    renderTV();
+    renderRecipes();
+
+    const searchInput = document.getElementById("trivia-search");
+    const searchResults = document.getElementById("trivia-search-results");
+
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.trim().toLowerCase();
+
+      if (!query) {
+        searchResults.classList.remove("active");
+        searchResults.innerHTML = "";
+        return;
+      }
+
+      const matches = searchableData.filter(item =>
+        (item.name + " " + item.detail + " " + item.category)
+          .toLowerCase()
+          .includes(query)
+      ).slice(0, 30);
+
+      searchResults.classList.add("active");
+
+      if (!matches.length) {
+        searchResults.innerHTML = '<div class="trivia-no-results">No matches in this selection.</div>';
+        return;
+      }
+
+      searchResults.innerHTML = matches.map(item => `
+        <div class="trivia-search-result">
+          <span>${item.name}</span>
+          <small>${item.category} / ${item.detail}</small>
+        </div>
+      `).join("");
+    });
+
+    document.querySelectorAll('.trivia-jump a').forEach(link => {
+      link.addEventListener("click", event => {
+        const target = document.querySelector(link.getAttribute("href"));
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  </script>
+</body>
+</html>

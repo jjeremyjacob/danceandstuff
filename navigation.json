@@ -1,0 +1,46 @@
+
+{
+  "brand": {
+    "logo": "images/logo.webp",
+    "alt": "Dance And Stuff",
+    "url": "index.html"
+  },
+  "navigation": [
+    {
+      "label": "Home",
+      "url": "index.html"
+    },
+    {
+      "label": "Listen",
+      "url": "episodes.html"
+    },
+    {
+      "label": "Watch",
+      "url": "watch.html"
+    },
+    {
+      "label": "Info",
+      "type": "dropdown",
+      "items": [
+        {
+          "label": "Podcast Trivia",
+          "url": "podcasttrivia.html"
+        },
+        {
+          "label": "About",
+          "url": "about.html"
+        }
+      ]
+    },
+    {
+      "label": "Instagram ↗",
+      "url": "https://www.instagram.com/danceandstuffshow/",
+      "external": true
+    }
+  ],
+  "footerLink": {
+    "label": "Listen to the Podcast",
+    "url": "https://podcasts.apple.com/us/podcast/dance-and-stuff/id1254021481",
+    "external": true
+  }
+}
