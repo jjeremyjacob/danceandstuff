@@ -1,3 +1,9 @@
+// GLOBAL BROWSER FAVICON
+const favicon = document.createElement("link");
+favicon.rel = "icon";
+favicon.type = "image/webp";
+favicon.href = new URL("./images/logo.webp", document.baseURI).href;
+document.head.appendChild(favicon);
 
 (() => {
   const NAVIGATION_FILE = "navigation.json";
