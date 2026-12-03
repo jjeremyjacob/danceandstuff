@@ -1,3 +1,4 @@
+
 // GLOBAL BROWSER FAVICON
 const favicon = document.createElement("link");
 favicon.rel = "icon";
@@ -5,7 +6,10 @@ favicon.type = "image/webp";
 favicon.href = new URL("./images/logo.webp", document.baseURI).href;
 document.head.appendChild(favicon);
 
+
 (() => {
+  "use strict";
+
   const NAVIGATION_FILE = "navigation.json";
 
   async function buildNavigation() {
@@ -39,7 +43,8 @@ document.head.appendChild(favicon);
         `;
       };
 
-      const desktopItems = config.navigation.map((item, index) => {
+      // DESKTOP NAVIGATION
+      const desktopItems = config.navigation.map(item => {
         if (item.type === "dropdown") {
           const active = item.items.some(sub => sub.url === currentPage);
 
@@ -74,6 +79,8 @@ document.head.appendChild(favicon);
         return link(item, `nav-link${specialClass}`);
       }).join("");
 
+
+      // MOBILE NAVIGATION
       const mobileItems = config.navigation.map(item => {
         if (item.type === "dropdown") {
           const active = item.items.some(sub => sub.url === currentPage);
@@ -97,6 +104,8 @@ document.head.appendChild(favicon);
         return link(item, `mobile-nav-link${specialClass}`);
       }).join("");
 
+
+      // INSERT NAVIGATION
       mount.innerHTML = `
         <header class="site-header">
           <a class="site-brand" href="${config.brand.url}" aria-label="${config.brand.alt}">
@@ -137,12 +146,21 @@ document.head.appendChild(favicon);
     }
   }
 
+
+  // NAVIGATION INTERACTIONS
   function initializeNavigation(mount) {
     const header = mount.querySelector(".site-header");
     const toggle = mount.querySelector(".mobile-nav-toggle");
     const panel = mount.querySelector(".mobile-nav-panel");
     const dropdowns = mount.querySelectorAll(".nav-dropdown");
 
+    let dropdownCloseTimer = null;
+
+    const isDesktopHover = () =>
+      window.matchMedia("(hover: hover) and (min-width: 901px)").matches;
+
+
+    // CLOSE DROPDOWNS
     function closeDropdowns(except = null) {
       dropdowns.forEach(dropdown => {
         if (dropdown === except) return;
@@ -150,41 +168,92 @@ document.head.appendChild(favicon);
         dropdown.classList.remove("dropdown-open");
 
         const button = dropdown.querySelector(".nav-dropdown-toggle");
-        button.setAttribute("aria-expanded", "false");
+        button?.setAttribute("aria-expanded", "false");
       });
     }
 
+
+    // OPEN DROPDOWN
+    function openDropdown(dropdown) {
+      clearTimeout(dropdownCloseTimer);
+
+      closeDropdowns(dropdown);
+
+      dropdown.classList.add("dropdown-open");
+
+      dropdown.querySelector(".nav-dropdown-toggle")
+        ?.setAttribute("aria-expanded", "true");
+    }
+
+
+    // DELAYED CLOSE
+    function scheduleDropdownClose() {
+      clearTimeout(dropdownCloseTimer);
+
+      dropdownCloseTimer = setTimeout(() => {
+        closeDropdowns();
+      }, 400);
+    }
+
+
+    // DESKTOP DROPDOWN BEHAVIOR
     dropdowns.forEach(dropdown => {
       const button = dropdown.querySelector(".nav-dropdown-toggle");
 
-      button.addEventListener("click", event => {
-        event.stopPropagation();
-
-        const isOpen = dropdown.classList.contains("dropdown-open");
-        closeDropdowns();
-
-        if (!isOpen) {
-          dropdown.classList.add("dropdown-open");
-          button.setAttribute("aria-expanded", "true");
-        }
-      });
+      if (!button) return;
 
       dropdown.addEventListener("mouseenter", () => {
-        if (window.matchMedia("(hover: hover) and (min-width: 901px)").matches) {
-          closeDropdowns(dropdown);
-          dropdown.classList.add("dropdown-open");
-          button.setAttribute("aria-expanded", "true");
+        if (isDesktopHover()) {
+          openDropdown(dropdown);
         }
       });
 
       dropdown.addEventListener("mouseleave", () => {
-        if (window.matchMedia("(hover: hover) and (min-width: 901px)").matches) {
-          dropdown.classList.remove("dropdown-open");
-          button.setAttribute("aria-expanded", "false");
+        if (isDesktopHover()) {
+          scheduleDropdownClose();
+        }
+      });
+
+      // CLICK TO TOGGLE
+      button.addEventListener("click", event => {
+        event.stopPropagation();
+
+        const isOpen = dropdown.classList.contains("dropdown-open");
+
+        clearTimeout(dropdownCloseTimer);
+
+        if (isOpen) {
+          closeDropdowns();
+        } else {
+          openDropdown(dropdown);
+        }
+      });
+
+      // KEYBOARD FOCUS
+      dropdown.addEventListener("focusin", () => {
+        clearTimeout(dropdownCloseTimer);
+        openDropdown(dropdown);
+      });
+
+      dropdown.addEventListener("focusout", event => {
+        if (!dropdown.contains(event.relatedTarget)) {
+          scheduleDropdownClose();
+        }
+      });
+
+      // ARROW DOWN OPENS SUBMENU
+      button.addEventListener("keydown", event => {
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          openDropdown(dropdown);
+
+          dropdown.querySelector(".nav-dropdown-menu a")?.focus();
         }
       });
     });
 
+
+    // CLOSE DROPDOWNS WHEN CLICKING OUTSIDE
     document.addEventListener("click", event => {
       if (!mount.contains(event.target)) {
         closeDropdowns();
@@ -193,6 +262,8 @@ document.head.appendChild(favicon);
       }
     });
 
+
+    // MOBILE MENU
     function closeMobileMenu() {
       header.classList.remove("mobile-open");
       toggle.setAttribute("aria-expanded", "false");
@@ -201,6 +272,7 @@ document.head.appendChild(favicon);
       document.body.classList.remove("navigation-open");
     }
 
+
     toggle.addEventListener("click", () => {
       const isOpen = header.classList.contains("mobile-open");
 
@@ -208,6 +280,7 @@ document.head.appendChild(favicon);
         closeMobileMenu();
       } else {
         closeDropdowns();
+
         header.classList.add("mobile-open");
         toggle.setAttribute("aria-expanded", "true");
         toggle.setAttribute("aria-label", "Close navigation");
@@ -216,10 +289,14 @@ document.head.appendChild(favicon);
       }
     });
 
+
+    // CLOSE MOBILE MENU AFTER NAVIGATION
     panel.querySelectorAll("a").forEach(anchor => {
       anchor.addEventListener("click", closeMobileMenu);
     });
 
+
+    // ESCAPE KEY
     document.addEventListener("keydown", event => {
       if (event.key === "Escape") {
         closeDropdowns();
@@ -231,6 +308,8 @@ document.head.appendChild(favicon);
       }
     });
 
+
+    // CLOSE MOBILE MENU WHEN CLICKING OUTSIDE
     document.addEventListener("click", event => {
       if (
         header.classList.contains("mobile-open") &&
@@ -240,6 +319,8 @@ document.head.appendChild(favicon);
       }
     });
 
+
+    // RESET MOBILE MENU ON DESKTOP RESIZE
     window.addEventListener("resize", () => {
       if (window.innerWidth > 900) {
         closeMobileMenu();
@@ -247,5 +328,8 @@ document.head.appendChild(favicon);
     });
   }
 
+
+  // START NAVIGATION
   document.addEventListener("DOMContentLoaded", buildNavigation);
+
 })();
