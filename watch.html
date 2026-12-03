@@ -12,8 +12,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
 
-
-  <!-- OPEN GRAPH / SOCIAL SHARING -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Dance and Stuff">
   <meta property="og:title" content="Watch — Dance and Stuff">
@@ -24,13 +22,11 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Dance and Stuff">
 
-  <!-- TWITTER / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Watch — Dance and Stuff">
   <meta name="twitter:description" content="Watch Dance and Stuff — promos, episodes, In The Closet, and dance videos.">
   <meta name="twitter:image" content="https://www.danceandstuff.com/images/hero.jpg">
 
-  
   <link rel="stylesheet" href="style.css">
 
   <style>
@@ -60,7 +56,9 @@
       --header-height: 78px;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     html {
       scroll-behavior: smooth;
@@ -74,7 +72,9 @@
       font-family: var(--sans);
     }
 
-    a { color: inherit; }
+    a {
+      color: inherit;
+    }
 
     .video-hero {
       min-height: min(76vh, 760px);
@@ -115,7 +115,9 @@
       text-transform: uppercase;
     }
 
-    .video-hero h1 span { color: var(--yellow); }
+    .video-hero h1 span {
+      color: var(--yellow);
+    }
 
     .video-index {
       display: flex;
@@ -135,7 +137,9 @@
       padding-bottom: 3px;
     }
 
-    .video-index a:hover { border-color: currentColor; }
+    .video-index a:hover {
+      border-color: currentColor;
+    }
 
     .video-intro {
       padding: clamp(50px, 8vw, 110px) var(--gutter);
@@ -158,14 +162,18 @@
       color: white;
     }
 
-    .video-section.episodes { background: var(--blue); }
+    .video-section.episodes {
+      background: var(--blue);
+    }
 
     .video-section.closet {
       background: var(--dusty-pink);
       color: #171714;
     }
 
-    .video-section.dance { background: var(--wine-dark); }
+    .video-section.dance {
+      background: var(--wine-dark);
+    }
 
     .section-heading {
       display: flex;
@@ -184,7 +192,9 @@
       text-transform: uppercase;
     }
 
-    .section-heading .eyebrow { margin-bottom: 12px; }
+    .section-heading .eyebrow {
+      margin-bottom: 12px;
+    }
 
     .section-note {
       max-width: 260px;
@@ -200,7 +210,9 @@
       gap: 30px 16px;
     }
 
-    .video-grid.single { grid-template-columns: minmax(0, 1fr); }
+    .video-grid.single {
+      grid-template-columns: minmax(0, 1fr);
+    }
 
     .video-card {
       min-width: 0;
@@ -230,7 +242,9 @@
       transition: transform .5s cubic-bezier(.2,.7,.2,1);
     }
 
-    .video-card-media:hover img { transform: scale(1.035); }
+    .video-card-media:hover img {
+      transform: scale(1.035);
+    }
 
     .video-card-number {
       position: absolute;
@@ -241,6 +255,7 @@
       letter-spacing: .08em;
       color: white;
       text-shadow: 0 1px 5px rgba(0,0,0,.4);
+      pointer-events: none;
     }
 
     .video-play {
@@ -258,6 +273,7 @@
       background: var(--yellow);
       color: #171714;
       transition: transform .2s, background .2s;
+      pointer-events: none;
     }
 
     .video-play::after {
@@ -300,480 +316,24 @@
       text-transform: uppercase;
     }
 
-    /* FEATURED PLAYER */
+    /* INLINE VIDEO PLAYER */
 
-    .featured-player-slot {
-      width: 100%;
-      position: relative;
-    }
-
-    .featured-player-slot .video-player-shell {
-      position: relative;
-      top: auto;
-      left: auto;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-    }
-
-    .featured-player-slot .video-player-shell:fullscreen {
-      width: 100%;
-      height: 100%;
-      aspect-ratio: auto;
-    }
-
-    .featured-player-slot .video-player-shell:fullscreen .youtube-player-mount {
-      position: absolute;
-      inset: 0;
-    }
-
-    .featured-player-slot .video-player-shell:fullscreen .youtube-player-mount iframe {
-      width: 100%;
-      height: 100%;
-    }
-
-    .youtube-player-mount {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      background: #000;
-    }
-
-    .youtube-player-mount iframe {
-      position: absolute;
-      inset: 0;
-      display: block;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .video-player-shell {
-      position: relative;
-      z-index: 5;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      background: #000;
-      color: white;
-      isolation: isolate;
-    }
-
-    .video-player-shell::after {
-      content: "";
-      position: absolute;
-      z-index: 1;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(
-        180deg,
-        rgba(0,0,0,.28) 0%,
-        transparent 30%,
-        transparent 58%,
-        rgba(0,0,0,.35) 100%
-      );
-      transition: opacity .3s;
-    }
-
-    .player-topline {
-      position: absolute;
-      z-index: 3;
-      top: 0;
-      left: 0;
-      right: 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      padding: 16px 18px;
-      pointer-events: none;
-      transition: opacity .3s;
-    }
-
-    .player-live-label {
-      display: inline-block;
-      padding: 7px 10px;
-      background: var(--yellow);
-      color: #171714;
-      font: 500 10px var(--mono);
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    .player-brand {
-      color: white;
-      font: 900 clamp(15px, 2vw, 25px)/.9 var(--sans);
-      letter-spacing: -.07em;
-      text-transform: uppercase;
-      text-align: right;
-    }
-
-    .player-brand span { color: var(--yellow); }
-
-    .player-center-toggle {
-      position: absolute;
-      z-index: 4;
-      top: 50%;
-      left: 50%;
-      width: clamp(90px, 15vw, 160px);
-      height: clamp(90px, 15vw, 160px);
-      display: grid;
-      place-items: center;
-      transform: translate(-50%, -50%) rotate(-5deg);
-      border: 0;
-      border-radius: 50%;
-      background: var(--yellow);
-      color: #171714;
-      font: 900 clamp(14px, 2.2vw, 23px)/1 var(--sans);
-      letter-spacing: -.06em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 8px 8px 0 var(--rose);
-      transition: transform .2s, background .2s, opacity .3s;
-    }
-
-    .player-center-toggle:hover {
-      background: var(--rose);
-      color: white;
-      transform: translate(-50%, -50%) rotate(3deg) scale(1.07);
-      box-shadow: 8px 8px 0 var(--yellow);
-    }
-
-    .player-center-toggle.is-playing {
-      opacity: 0;
-      pointer-events: none;
-      background: var(--rose);
-      color: white;
-      box-shadow: 8px 8px 0 var(--yellow);
-    }
-
-    .video-player-shell:hover .player-center-toggle.is-playing,
-    .video-player-shell.paused .player-center-toggle.is-playing {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .player-controls {
-      position: absolute;
-      z-index: 5;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 0;
-      background: var(--yellow);
-      color: #171714;
-      transition: opacity .35s, transform .35s;
-    }
-
-    .video-player-shell.controls-hidden .player-controls {
-      opacity: 0;
-      transform: translateY(100%);
-      pointer-events: none;
-    }
-
-    .video-player-shell.controls-hidden .player-topline { opacity: 0; }
-
-    .player-progress-wrap {
-      position: relative;
-      height: 13px;
-      background: #171714;
-      cursor: pointer;
-    }
-
-    .player-progress-track {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      appearance: none;
-      -webkit-appearance: none;
-      margin: 0;
-      border: 0;
-      border-radius: 0;
-      outline: none;
-      background: transparent;
-      cursor: pointer;
-      z-index: 2;
-    }
-
-    .player-progress-track::-webkit-slider-runnable-track {
-      height: 13px;
-      background: transparent;
-    }
-
-    .player-progress-track::-moz-range-track {
-      height: 13px;
-      background: transparent;
-    }
-
-    .player-progress-track::-webkit-slider-thumb {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 5px;
-      height: 13px;
-      background: white;
-      border: 0;
-      border-radius: 0;
-      cursor: grab;
-    }
-
-    .player-progress-track::-moz-range-thumb {
-      width: 5px;
-      height: 13px;
-      background: white;
-      border: 0;
-      border-radius: 0;
-      cursor: grab;
-    }
-
-    .player-progress-fill,
-    .player-progress-buffer {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 0%;
-      height: 100%;
-      pointer-events: none;
-    }
-
-    .player-progress-fill { background: var(--rose); }
-    .player-progress-buffer { background: rgba(255,255,255,.35); }
-
-    .player-control-main {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 16px 13px;
-    }
-
-    .player-control-left,
-    .player-control-right {
-      display: flex;
-      align-items: center;
-      gap: clamp(10px, 2vw, 22px);
-      min-width: 0;
-    }
-
-    .player-action {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      color: #171714;
-      font-family: var(--sans);
-      cursor: pointer;
-      transition: color .2s, transform .2s;
-    }
-
-    .player-action:hover {
-      color: var(--red);
-      transform: scale(1.08);
-    }
-
-    .player-action:focus-visible,
-    .player-progress-track:focus-visible {
-      outline: 2px solid var(--rose);
-      outline-offset: 3px;
-    }
-
-    .player-play-label {
-      font: 900 clamp(17px, 2.6vw, 29px)/1 var(--sans);
-      letter-spacing: -.07em;
-      text-transform: uppercase;
-    }
-
-    .player-play-icon {
-      display: inline-block;
-      width: 0;
-      height: 0;
-      border-top: 8px solid transparent;
-      border-bottom: 8px solid transparent;
-      border-left: 12px solid currentColor;
-    }
-
-    .player-play-icon.is-paused {
-      width: 12px;
-      height: 16px;
-      border: 0;
-      border-left: 4px solid currentColor;
-      border-right: 4px solid currentColor;
-    }
-
-    .player-time {
-      font: 500 10px var(--mono);
-      white-space: nowrap;
-      letter-spacing: -.02em;
-    }
-
-    .player-time-current {
-      color: var(--red);
-      font-weight: 500;
-    }
-
-    .player-time-divider { opacity: .5; padding: 0 3px; }
-
-    .player-volume-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .player-volume-button {
-      width: 25px;
-      height: 25px;
-      font-size: 20px;
-      line-height: 1;
-    }
-
-    .player-volume-slider {
-      width: clamp(45px, 7vw, 85px);
-      height: 5px;
-      appearance: none;
-      -webkit-appearance: none;
-      border-radius: 0;
-      background: rgba(23,23,20,.25);
-      cursor: pointer;
-    }
-
-    .player-volume-slider::-webkit-slider-thumb {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 11px;
-      height: 11px;
-      border-radius: 0;
-      background: var(--rose);
-      cursor: pointer;
-    }
-
-    .player-volume-slider::-moz-range-thumb {
-      width: 11px;
-      height: 11px;
-      border: 0;
-      border-radius: 0;
-      background: var(--rose);
-      cursor: pointer;
-    }
-
-    .player-fullscreen {
-      width: 30px;
-      height: 30px;
-      font-size: 24px;
-      font-weight: 900;
-    }
-
-    .player-fullscreen-symbol {
-      display: block;
-      font-size: 26px;
-      line-height: 1;
-    }
-
-    .player-speed {
-      appearance: none;
-      -webkit-appearance: none;
-      border: 0;
-      border-bottom: 1px solid rgba(23,23,20,.5);
-      border-radius: 0;
-      padding: 3px 12px 3px 2px;
-      background: transparent;
-      color: #171714;
-      font: 500 10px var(--mono);
-      cursor: pointer;
-    }
-
-    .player-loading {
-      position: absolute;
-      z-index: 8;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      pointer-events: none;
-      background: #171714;
-      color: var(--yellow);
-      font: 900 clamp(22px, 5vw, 55px) var(--sans);
-      letter-spacing: -.07em;
-      text-transform: uppercase;
-      transition: opacity .3s;
-    }
-
-    .player-loading.is-ready {
-      opacity: 0;
+    .video-card.is-playing .video-card-media {
       visibility: hidden;
+      cursor: default;
     }
 
-    .player-error,
-    .player-end-cover {
+    .inline-video-frame {
       position: absolute;
-      z-index: 9;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      padding: 25px;
-      background: #171714;
-      color: white;
-      text-align: center;
-    }
-
-    .player-error {
-      font: 500 12px/1.6 var(--mono);
-    }
-
-    .player-end-cover {
-      gap: 14px;
-      align-content: center;
-      background: #171714;
-    }
-
-    .player-end-cover strong {
-      color: var(--yellow);
-      font: 900 clamp(30px, 7vw, 76px)/.9 var(--sans);
-      letter-spacing: -.08em;
-      text-transform: uppercase;
-    }
-
-    .player-replay {
+      z-index: 5;
+      top: 0;
+      left: 0;
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
       border: 0;
-      padding: 12px 18px;
-      background: var(--yellow);
-      color: #171714;
-      font: 900 13px var(--sans);
-      letter-spacing: .04em;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .player-replay:hover {
-      background: var(--rose);
-      color: white;
-    }
-
-    .video-player-shell.paused .player-controls {
-      opacity: 1;
-      transform: none;
-      pointer-events: auto;
-    }
-
-    .video-player-shell.paused .player-topline { opacity: 1; }
-
-    .featured-episode { margin-bottom: 54px; }
-
-    .featured-label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 14px;
-      font: 500 11px var(--mono);
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
-    .featured-label span:last-child { opacity: .7; }
-
-    .featured-episode .video-card-caption h3 {
-      font-size: clamp(24px, 3vw, 40px);
+      background: #000;
     }
 
     .episodes-archive-heading {
@@ -822,7 +382,9 @@
       user-select: none;
     }
 
-    .video-carousel::-webkit-scrollbar { display: none; }
+    .video-carousel::-webkit-scrollbar {
+      display: none;
+    }
 
     .video-carousel.is-dragging {
       cursor: grabbing;
@@ -830,27 +392,13 @@
       scroll-behavior: auto;
     }
 
-    .video-carousel.is-dragging * {
-      pointer-events: none;
+    .video-carousel .video-card {
+      scroll-snap-align: start;
     }
-
-    .video-carousel .video-card { scroll-snap-align: start; }
 
     .video-carousel .video-card-media img {
       -webkit-user-drag: none;
       user-select: none;
-    }
-
-    .video-carousel .video-player-shell { display: none !important; }
-
-    .video-card.is-selected .video-card-media {
-      outline: 3px solid var(--yellow);
-      outline-offset: -3px;
-    }
-
-    .video-card.is-selected .video-play {
-      background: var(--rose);
-      color: white;
     }
 
     .carousel-controls {
@@ -861,7 +409,10 @@
       margin-top: 20px;
     }
 
-    .carousel-arrows { display: flex; gap: 8px; }
+    .carousel-arrows {
+      display: flex;
+      gap: 8px;
+    }
 
     .carousel-arrow {
       width: 46px;
@@ -907,6 +458,14 @@
       color: #171714;
     }
 
+    .video-section.closet .video-card.is-playing .video-card-media {
+      outline-color: #171714;
+    }
+
+    .video-section.dance .video-card.is-playing .video-card-media {
+      outline-color: var(--yellow);
+    }
+
     .video-closing {
       padding: clamp(55px, 9vw, 120px) var(--gutter);
       background: var(--yellow);
@@ -933,17 +492,23 @@
       text-transform: uppercase;
     }
 
-    .video-closing a:hover { opacity: .55; }
+    .video-closing a:hover {
+      opacity: .55;
+    }
 
     @media (max-width: 900px) {
-      .video-carousel { grid-auto-columns: calc((100% - 15px) / 2); }
+      .video-carousel {
+        grid-auto-columns: calc((100% - 15px) / 2);
+      }
 
       .section-heading {
         align-items: flex-start;
         flex-direction: column;
       }
 
-      .section-note { text-align: left; }
+      .section-note {
+        text-align: left;
+      }
     }
 
     @media (max-width: 760px) {
@@ -952,72 +517,53 @@
         padding-bottom: 48px;
       }
 
-      .video-grid { grid-template-columns: 1fr; }
-      .video-carousel { grid-auto-columns: 82%; }
-      .video-card-caption h3 { font-size: 20px; }
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .video-carousel {
+        grid-auto-columns: 82%;
+      }
+
+      .video-card-caption h3 {
+        font-size: 20px;
+      }
 
       .video-intro p {
         font-size: clamp(30px, 9vw, 56px);
       }
 
-      .player-topline { padding: 10px 11px; }
-
-      .player-live-label {
-        font-size: 8px;
-        padding: 5px 7px;
+      .video-play {
+        width: 64px;
+        height: 64px;
       }
 
-      .player-control-main {
-        padding: 9px 10px;
-        gap: 7px;
-      }
-
-      .player-control-left,
-      .player-control-right { gap: 9px; }
-
-      .player-play-label { font-size: 17px; }
-      .player-time { font-size: 9px; }
-      .player-volume-slider { display: none; }
-      .player-speed { font-size: 9px; }
-
-      .player-center-toggle {
-        width: 75px;
-        height: 75px;
-        font-size: 13px;
+      .video-play::after {
+        border-top-width: 11px;
+        border-bottom-width: 11px;
+        border-left-width: 16px;
       }
     }
 
     @media (max-width: 430px) {
-      .video-carousel { grid-auto-columns: 100%; }
-      .video-card-caption { flex-wrap: wrap; }
+      .video-carousel {
+        grid-auto-columns: 100%;
+      }
+
+      .video-card-caption {
+        flex-wrap: wrap;
+      }
 
       .carousel-arrow {
         width: 40px;
         height: 40px;
       }
-
-      .player-control-main { padding: 8px; }
-
-      .player-control-left,
-      .player-control-right { gap: 7px; }
-
-      .player-play-label { font-size: 15px; }
-      .player-time { font-size: 8px; }
-      .player-volume-button { font-size: 17px; }
-      .player-fullscreen { width: 24px; }
-      .player-fullscreen-symbol { font-size: 21px; }
-      .player-progress-wrap { height: 10px; }
-
-      .player-progress-track::-webkit-slider-runnable-track { height: 10px; }
-      .player-progress-track::-moz-range-track { height: 10px; }
-      .player-progress-track::-webkit-slider-thumb { height: 10px; }
-      .player-progress-track::-moz-range-thumb { height: 10px; }
-
-      .player-speed { padding-right: 8px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
+      html {
+        scroll-behavior: auto;
+      }
 
       *,
       *::before,
@@ -1026,14 +572,11 @@
         animation-duration: .01ms !important;
       }
     }
-
-    
   </style>
 </head>
 
 <body>
 
-  <!-- Shared navigation and footer are generated by navigation.js -->
   <div data-site-navigation></div>
   <script src="navigation.js" defer></script>
 
@@ -1056,6 +599,8 @@
       <p>A little bit of everything. A lot of dancing. Watch Dance and Stuff.</p>
     </section>
 
+    <!-- EPISODES -->
+
     <section class="video-section episodes" id="episodes">
 
       <div class="section-heading">
@@ -1066,90 +611,18 @@
         <div class="section-note">The Dance and Stuff Show.</div>
       </div>
 
-      <div class="featured-episode">
-        <div class="featured-label">
-          <span>Featured Episode</span>
-          <span data-featured-label>Episode 11</span>
-        </div>
-
-        <div class="featured-player-slot" id="featured-player-slot">
-          <div class="video-player-shell paused" id="featured-player-shell">
-            <div class="youtube-player-mount" id="featured-youtube-mount"></div>
-            <div class="player-loading" id="featured-player-loading">LOADING EPISODE 11</div>
-
-            <div class="player-topline">
-              <span class="player-live-label">NOW PLAYING</span>
-              <div class="player-brand">DANCE <span>+</span> STUFF</div>
-            </div>
-
-            <button class="player-center-toggle" id="featured-center-toggle" type="button" aria-label="Play video">PLAY!</button>
-
-            <div class="player-controls">
-              <div class="player-progress-wrap">
-                <div class="player-progress-buffer"></div>
-                <div class="player-progress-fill"></div>
-                <input class="player-progress-track" type="range" min="0" max="1000" value="0" step="1" aria-label="Video progress">
-              </div>
-
-              <div class="player-control-main">
-                <div class="player-control-left">
-                  <button class="player-action player-main-toggle" type="button" aria-label="Play video">
-                    <span class="player-play-icon"></span>
-                    <span class="player-play-label">PLAY!</span>
-                  </button>
-
-                  <div class="player-time">
-                    <span class="player-time-current">00:00</span>
-                    <span class="player-time-divider">/</span>
-                    <span class="player-time-total">00:00</span>
-                  </div>
-                </div>
-
-                <div class="player-control-right">
-                  <div class="player-volume-group">
-                    <button class="player-action player-volume-button" type="button" aria-label="Mute" title="Mute">◖))</button>
-                    <input class="player-volume-slider" type="range" min="0" max="100" value="100" aria-label="Volume">
-                  </div>
-
-                  <select class="player-speed" aria-label="Playback speed">
-                    <option value="0.5">0.5×</option>
-                    <option value="0.75">0.75×</option>
-                    <option value="1" selected>1×</option>
-                    <option value="1.25">1.25×</option>
-                    <option value="1.5">1.5×</option>
-                    <option value="2">2×</option>
-                  </select>
-
-                  <button class="player-action player-fullscreen" type="button" aria-label="Fullscreen" title="Fullscreen">
-                    <span class="player-fullscreen-symbol">⛶</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="video-card-caption">
-          <h3 data-featured-title>Episode 11</h3>
-          <span data-featured-type>Latest episode</span>
-        </div>
-      </div>
-
       <div class="episodes-archive-heading">
-        <h3>Previous Episodes</h3>
+        <h3>All Episodes</h3>
         <span>11 — 01</span>
       </div>
 
       <div class="video-carousel-wrap episodes-carousel-wrap">
+
         <div class="video-carousel episodes-carousel" data-carousel="episodes">
 
-          <article class="video-card"
-            data-video="eYe-C-8P0es"
-            data-title="Episode 11"
-            data-label="Episode 11"
-            data-type="Latest episode">
+          <article class="video-card" data-video="eYe-C-8P0es">
             <button class="video-card-media" type="button" aria-label="Play Episode 11">
-              <img src="https://img.youtube.com/vi/eYe-C-8P0es/maxresdefault.jpg" alt="Dance and Stuff Episode 11 thumbnail" loading="lazy">
+              <img src="https://img.youtube.com/vi/eYe-C-8P0es/hqdefault.jpg" alt="Dance and Stuff Episode 11 thumbnail" loading="lazy">
               <span class="video-card-number">EPISODE / 11</span>
               <span class="video-play" aria-hidden="true"></span>
             </button>
@@ -1159,90 +632,90 @@
             </div>
           </article>
 
-          <article class="video-card" data-video="KDYlpTqz2kY" data-title="Episode 10" data-label="Episode 10" data-type="Episode">
+          <article class="video-card" data-video="KDYlpTqz2kY">
             <button class="video-card-media" type="button" aria-label="Play Episode 10">
-              <img src="https://img.youtube.com/vi/KDYlpTqz2kY/maxresdefault.jpg" alt="Dance and Stuff Episode 10 thumbnail" loading="lazy">
+              <img src="https://img.youtube.com/vi/KDYlpTqz2kY/hqdefault.jpg" alt="Dance and Stuff Episode 10 thumbnail" loading="lazy">
               <span class="video-card-number">EPISODE / 10</span>
               <span class="video-play" aria-hidden="true"></span>
             </button>
             <div class="video-card-caption"><h3>Episode 10</h3><span>Episode</span></div>
           </article>
 
-          <article class="video-card" data-video="HswiUPuZnH0" data-thumbnail="images/ep9.jpg" data-title="Episode 9" data-label="Episode 9" data-type="Episode">
+          <article class="video-card" data-video="HswiUPuZnH0">
             <button class="video-card-media" type="button" aria-label="Play Episode 9">
-              <img src="https://img.youtube.com/vi/HswiUPuZnH0/maxresdefault.jpg" alt="Dance and Stuff Episode 9 thumbnail" loading="lazy">
+              <img src="images/ep9.jpg" alt="Dance and Stuff Episode 9 thumbnail" loading="lazy">
               <span class="video-card-number">EPISODE / 09</span>
               <span class="video-play" aria-hidden="true"></span>
             </button>
             <div class="video-card-caption"><h3>Episode 9</h3><span>Episode</span></div>
           </article>
 
-          <article class="video-card" data-video="v82KtKe4cs0" data-title="Episode 8" data-label="Episode 8" data-type="Episode">
+          <article class="video-card" data-video="v82KtKe4cs0">
             <button class="video-card-media" type="button" aria-label="Play Episode 8">
-              <img src="https://img.youtube.com/vi/v82KtKe4cs0/maxresdefault.jpg" alt="Dance and Stuff Episode 8 thumbnail" loading="lazy">
+              <img src="https://img.youtube.com/vi/v82KtKe4cs0/hqdefault.jpg" alt="Dance and Stuff Episode 8 thumbnail" loading="lazy">
               <span class="video-card-number">EPISODE / 08</span>
               <span class="video-play" aria-hidden="true"></span>
             </button>
             <div class="video-card-caption"><h3>Episode 8</h3><span>Episode</span></div>
           </article>
 
-          <article class="video-card" data-video="RrElvW-i718" data-title="Episode 7" data-label="Episode 7" data-type="Episode">
+          <article class="video-card" data-video="RrElvW-i718">
             <button class="video-card-media" type="button" aria-label="Play Episode 7">
-              <img src="https://img.youtube.com/vi/RrElvW-i718/maxresdefault.jpg" alt="Dance and Stuff Episode 7 thumbnail" loading="lazy">
+              <img src="https://img.youtube.com/vi/RrElvW-i718/hqdefault.jpg" alt="Dance and Stuff Episode 7 thumbnail" loading="lazy">
               <span class="video-card-number">EPISODE / 07</span>
               <span class="video-play" aria-hidden="true"></span>
             </button>
             <div class="video-card-caption"><h3>Episode 7</h3><span>Episode</span></div>
           </article>
 
-          <article class="video-card" data-video="NBQgkM0Tc0g" data-title="Episode 6" data-label="Episode 6" data-type="Episode">
+          <article class="video-card" data-video="NBQgkM0Tc0g">
             <button class="video-card-media" type="button" aria-label="Play Episode 6">
-              <img src="https://img.youtube.com/vi/NBQgkM0Tc0g/maxresdefault.jpg" alt="Dance and Stuff Episode 6 thumbnail" loading="lazy">
+              <img src="https://img.youtube.com/vi/NBQgkM0Tc0g/hqdefault.jpg" alt="Dance and Stuff Episode 6 thumbnail" loading="lazy">
               <span class="video-card-number">EPISODE / 06</span>
               <span class="video-play" aria-hidden="true"></span>
             </button>
             <div class="video-card-caption"><h3>Episode 6</h3><span>Episode</span></div>
           </article>
 
-          <article class="video-card" data-video="f5-OWk_SiQo" data-title="Episode 5" data-label="Episode 5" data-type="Episode">
+          <article class="video-card" data-video="f5-OWk_SiQo">
             <button class="video-card-media" type="button" aria-label="Play Episode 5">
-              <img src="https://img.youtube.com/vi/f5-OWk_SiQo/maxresdefault.jpg" alt="Dance and Stuff Episode 5 thumbnail" loading="lazy">
+              <img src="https://img.youtube.com/vi/f5-OWk_SiQo/hqdefault.jpg" alt="Dance and Stuff Episode 5 thumbnail" loading="lazy">
               <span class="video-card-number">EPISODE / 05</span>
               <span class="video-play" aria-hidden="true"></span>
             </button>
             <div class="video-card-caption"><h3>Episode 5</h3><span>Episode</span></div>
           </article>
 
-          <article class="video-card" data-video="b2PfpfxLxaw" data-title="Episode 4" data-label="Episode 4" data-type="Episode">
+          <article class="video-card" data-video="b2PfpfxLxaw">
             <button class="video-card-media" type="button" aria-label="Play Episode 4">
-              <img src="https://img.youtube.com/vi/b2PfpfxLxaw/maxresdefault.jpg" alt="Dance and Stuff Episode 4 thumbnail" loading="lazy">
+              <img src="https://img.youtube.com/vi/b2PfpfxLxaw/hqdefault.jpg" alt="Dance and Stuff Episode 4 thumbnail" loading="lazy">
               <span class="video-card-number">EPISODE / 04</span>
               <span class="video-play" aria-hidden="true"></span>
             </button>
             <div class="video-card-caption"><h3>Episode 4</h3><span>Episode</span></div>
           </article>
 
-          <article class="video-card" data-video="ebmozgf2AAY" data-title="Episode 3" data-label="Episode 3" data-type="Episode">
+          <article class="video-card" data-video="ebmozgf2AAY">
             <button class="video-card-media" type="button" aria-label="Play Episode 3">
-              <img src="https://img.youtube.com/vi/ebmozgf2AAY/maxresdefault.jpg" alt="Dance and Stuff Episode 3 thumbnail" loading="lazy">
+              <img src="https://img.youtube.com/vi/ebmozgf2AAY/hqdefault.jpg" alt="Dance and Stuff Episode 3 thumbnail" loading="lazy">
               <span class="video-card-number">EPISODE / 03</span>
               <span class="video-play" aria-hidden="true"></span>
             </button>
             <div class="video-card-caption"><h3>Episode 3</h3><span>Episode</span></div>
           </article>
 
-          <article class="video-card" data-video="IqsS0ggOCTQ" data-title="Episode 2" data-label="Episode 2" data-type="Episode">
+          <article class="video-card" data-video="IqsS0ggOCTQ">
             <button class="video-card-media" type="button" aria-label="Play Episode 2">
-              <img src="https://img.youtube.com/vi/IqsS0ggOCTQ/maxresdefault.jpg" alt="Dance and Stuff Episode 2 thumbnail" loading="lazy">
+              <img src="https://img.youtube.com/vi/IqsS0ggOCTQ/hqdefault.jpg" alt="Dance and Stuff Episode 2 thumbnail" loading="lazy">
               <span class="video-card-number">EPISODE / 02</span>
               <span class="video-play" aria-hidden="true"></span>
             </button>
             <div class="video-card-caption"><h3>Episode 2</h3><span>Episode</span></div>
           </article>
 
-          <article class="video-card" data-video="836AclFLsIc" data-title="Episode 1" data-label="Episode 1" data-type="Episode">
+          <article class="video-card" data-video="836AclFLsIc">
             <button class="video-card-media" type="button" aria-label="Play Episode 1">
-              <img src="https://img.youtube.com/vi/836AclFLsIc/maxresdefault.jpg" alt="Dance and Stuff Episode 1 thumbnail" loading="lazy">
+              <img src="https://img.youtube.com/vi/836AclFLsIc/hqdefault.jpg" alt="Dance and Stuff Episode 1 thumbnail" loading="lazy">
               <span class="video-card-number">EPISODE / 01</span>
               <span class="video-play" aria-hidden="true"></span>
             </button>
@@ -1261,6 +734,8 @@
       </div>
     </section>
 
+    <!-- IN THE CLOSET -->
+
     <section class="video-section closet" id="closet">
       <div class="section-heading">
         <div>
@@ -1272,26 +747,34 @@
 
       <div class="video-grid">
 
-        <article class="video-card" data-video="9d9VxNJN9Mk" data-thumbnail="images/hero.jpg" data-title="In The Closet" data-label="In The Closet / 01" data-type="Conversation">
+        <article class="video-card" data-video="9d9VxNJN9Mk">
           <button class="video-card-media" type="button" aria-label="Play In The Closet video 1">
-            <img src="https://img.youtube.com/vi/9d9VxNJN9Mk/maxresdefault.jpg" alt="In The Closet video thumbnail" loading="lazy">
+            <img src="images/hero.jpg" alt="In The Closet video thumbnail" loading="lazy">
             <span class="video-card-number">IN THE CLOSET / 01</span>
             <span class="video-play" aria-hidden="true"></span>
           </button>
-          <div class="video-card-caption"><h3>In The Closet</h3><span>Conversation</span></div>
+          <div class="video-card-caption">
+            <h3>In The Closet</h3>
+            <span>Conversation</span>
+          </div>
         </article>
 
-        <article class="video-card" data-video="CPi5Vmwtge4" data-title="In The Closet" data-label="In The Closet / 02" data-type="Conversation">
+        <article class="video-card" data-video="CPi5Vmwtge4">
           <button class="video-card-media" type="button" aria-label="Play In The Closet video 2">
-            <img src="https://img.youtube.com/vi/CPi5Vmwtge4/maxresdefault.jpg" alt="In The Closet video thumbnail" loading="lazy">
+            <img src="https://img.youtube.com/vi/CPi5Vmwtge4/hqdefault.jpg" alt="In The Closet video thumbnail" loading="lazy">
             <span class="video-card-number">IN THE CLOSET / 02</span>
             <span class="video-play" aria-hidden="true"></span>
           </button>
-          <div class="video-card-caption"><h3>In The Closet</h3><span>Conversation</span></div>
+          <div class="video-card-caption">
+            <h3>In The Closet</h3>
+            <span>Conversation</span>
+          </div>
         </article>
 
       </div>
     </section>
+
+    <!-- DANCE -->
 
     <section class="video-section dance" id="dance">
       <div class="section-heading">
@@ -1303,13 +786,16 @@
       </div>
 
       <div class="video-grid single">
-        <article class="video-card" data-video="FIxx-zrTls8" data-title="Dance" data-label="Dance / 01" data-type="Watch film">
+        <article class="video-card" data-video="FIxx-zrTls8">
           <button class="video-card-media" type="button" aria-label="Play Dance video">
-            <img src="https://img.youtube.com/vi/FIxx-zrTls8/maxresdefault.jpg" alt="Dance video thumbnail" loading="lazy">
+            <img src="https://img.youtube.com/vi/FIxx-zrTls8/hqdefault.jpg" alt="Dance video thumbnail" loading="lazy">
             <span class="video-card-number">DANCE / 01</span>
             <span class="video-play" aria-hidden="true"></span>
           </button>
-          <div class="video-card-caption"><h3>Dance</h3><span>Watch film</span></div>
+          <div class="video-card-caption">
+            <h3>Dance</h3>
+            <span>Watch film</span>
+          </div>
         </article>
       </div>
     </section>
@@ -1322,693 +808,249 @@
   </main>
 
   <script>
-    (() => {
-      "use strict";
+  (() => {
+    "use strict";
 
-      let player = null;
-      let apiReady = false;
-      let playerInstanceReady = false;
-      let apiPromise = null;
-      let pendingSelection = null;
-      let progressTimer = null;
-      let hideControlsTimer = null;
-      let controlsInitialized = false;
+    let activeCard = null;
 
-      const shell = document.getElementById("featured-player-shell");
-      const mount = document.getElementById("featured-youtube-mount");
-      const loading = document.getElementById("featured-player-loading");
-      const centerToggle = document.getElementById("featured-center-toggle");
-      const titleElement = document.querySelector("[data-featured-title]");
-      const labelElement = document.querySelector("[data-featured-label]");
-      const typeElement = document.querySelector("[data-featured-type]");
-      const featuredSlot = document.getElementById("featured-player-slot");
+    function stopActiveVideo() {
+      if (!activeCard) return;
 
-      /* YOUTUBE API */
+      const iframe = activeCard.querySelector(".inline-video-frame");
+      if (iframe) iframe.remove();
 
-      function loadYouTubeAPI() {
-        if (window.YT && window.YT.Player) {
-          apiReady = true;
-          return Promise.resolve();
-        }
+      activeCard.classList.remove("is-playing");
 
-        if (apiPromise) return apiPromise;
+      const button = activeCard.querySelector(".video-card-media");
+      const title =
+        activeCard.querySelector(".video-card-caption h3")?.textContent ||
+        "video";
 
-        apiPromise = new Promise((resolve, reject) => {
-          const previousCallback = window.onYouTubeIframeAPIReady;
-
-          window.onYouTubeIframeAPIReady = () => {
-            if (typeof previousCallback === "function") {
-              previousCallback();
-            }
-
-            apiReady = true;
-            resolve();
-          };
-
-          const existingScript = document.querySelector(
-            'script[src*="youtube.com/iframe_api"]'
-          );
-
-          if (!existingScript) {
-            const script = document.createElement("script");
-            script.src = "https://www.youtube.com/iframe_api";
-            script.onerror = () => reject(
-              new Error("YouTube player API could not be loaded.")
-            );
-            document.head.appendChild(script);
-          }
-        });
-
-        return apiPromise;
+      if (button) {
+        button.setAttribute("aria-label", "Play " + title);
       }
 
-      function formatTime(seconds) {
-        if (!Number.isFinite(seconds) || seconds < 0) return "00:00";
+      activeCard = null;
+    }
 
-        const total = Math.floor(seconds);
-        const hours = Math.floor(total / 3600);
-        const minutes = Math.floor((total % 3600) / 60);
-        const secs = total % 60;
+    function playVideo(card) {
+      if (!card) return;
 
-        if (hours > 0) {
-          return [
-            hours,
-            String(minutes).padStart(2, "0"),
-            String(secs).padStart(2, "0")
-          ].join(":");
-        }
+      const videoId = card.dataset.video;
+      const button = card.querySelector(".video-card-media");
 
-        return [
-          String(minutes).padStart(2, "0"),
-          String(secs).padStart(2, "0")
-        ].join(":");
+      if (!videoId || !button) return;
+
+      if (activeCard === card) {
+        stopActiveVideo();
+        return;
       }
 
-      function disableCaptions(target) {
-        try {
-          target.unloadModule("captions");
-        } catch (error) {
-          // Captions may not be available for this video.
-        }
-      }
+      stopActiveVideo();
 
-      function updateInterface() {
-        if (!player || !playerInstanceReady) return;
+      const iframe = document.createElement("iframe");
 
-        try {
-          const current = player.getCurrentTime();
-          const duration = player.getDuration();
-          const buffered = player.getVideoLoadedFraction();
+const title =
+  card.querySelector(".video-card-caption h3")?.textContent ||
+  "Dance and Stuff video";
 
-          if (!Number.isFinite(duration) || duration <= 0) return;
+iframe.className = "inline-video-frame";
 
-          const progress = Math.min(100, (current / duration) * 100);
-          const bufferedProgress = Math.min(100, buffered * 100);
+iframe.src =
+  "https://www.youtube-nocookie.com/embed/" +
+  encodeURIComponent(videoId) +
+  "?autoplay=1&controls=1&playsinline=1&rel=0&cc_load_policy=0&cc_lang_pref=xx";
 
-          const fill = shell.querySelector(".player-progress-fill");
-          const buffer = shell.querySelector(".player-progress-buffer");
-          const progressInput = shell.querySelector(".player-progress-track");
+iframe.title = title;
 
-          if (fill) fill.style.width = progress + "%";
-          if (buffer) buffer.style.width = bufferedProgress + "%";
+iframe.allow =
+  "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";
 
-          if (progressInput && !progressInput.matches(":active")) {
-            progressInput.value = Math.round(progress * 10);
-          }
+iframe.allowFullscreen = true;
+iframe.referrerPolicy = "strict-origin-when-cross-origin";
+iframe.loading = "eager";
 
-          shell.querySelector(".player-time-current").textContent = formatTime(current);
-          shell.querySelector(".player-time-total").textContent = formatTime(duration);
-        } catch (error) {
-          // Player is not ready to report its current time yet.
-        }
-      }
+card.appendChild(iframe);
 
-      function scheduleHideControls() {
-        clearTimeout(hideControlsTimer);
+      // Place the iframe beside the button, not inside it.
+      card.appendChild(iframe);
 
-        if (!player || !playerInstanceReady) return;
+      card.classList.add("is-playing");
+      button.setAttribute("aria-label", "Playing " + title);
 
-        hideControlsTimer = setTimeout(() => {
-          try {
-            if (player && player.getPlayerState() === YT.PlayerState.PLAYING) {
-              shell.classList.add("controls-hidden");
-            }
-          } catch (error) {}
-        }, 2800);
-      }
+      activeCard = card;
+    }
 
-      function showControls() {
-        shell.classList.remove("controls-hidden");
-        clearTimeout(hideControlsTimer);
+    document.querySelectorAll(".video-card[data-video]").forEach(card => {
+      const button = card.querySelector(".video-card-media");
 
-        if (player && playerInstanceReady) {
-          try {
-            if (player.getPlayerState() === YT.PlayerState.PLAYING) {
-              scheduleHideControls();
-            }
-          } catch (error) {}
-        }
-      }
+      if (!button) return;
 
-      function updatePlayState(isPlaying) {
-        const mainToggle = shell.querySelector(".player-main-toggle");
-        const icon = shell.querySelector(".player-play-icon");
-        const label = shell.querySelector(".player-play-label");
-
-        if (isPlaying) {
-          shell.classList.remove("paused");
-          mainToggle.setAttribute("aria-label", "Pause video");
-          centerToggle.textContent = "PAUSE";
-          centerToggle.classList.add("is-playing");
-          centerToggle.setAttribute("aria-label", "Pause video");
-          icon.classList.add("is-paused");
-          label.textContent = "PAUSE";
-          scheduleHideControls();
-        } else {
-          shell.classList.add("paused");
-          mainToggle.setAttribute("aria-label", "Play video");
-          centerToggle.textContent = "PLAY!";
-          centerToggle.classList.remove("is-playing");
-          centerToggle.setAttribute("aria-label", "Play video");
-          icon.classList.remove("is-paused");
-          label.textContent = "PLAY!";
-          showControls();
-        }
-      }
-
-      function addEndScreen() {
-        if (shell.querySelector(".player-end-cover")) return;
-
-        const cover = document.createElement("div");
-        cover.className = "player-end-cover";
-
-        const title = document.createElement("strong");
-        title.textContent = "That's a wrap.";
-
-        const replay = document.createElement("button");
-        replay.type = "button";
-        replay.className = "player-replay";
-        replay.textContent = "↻ Watch again";
-
-        replay.addEventListener("click", () => {
-          if (!player || !playerInstanceReady) return;
-
-          cover.remove();
-          player.seekTo(0, true);
-          player.playVideo();
-          showControls();
-        });
-
-        cover.append(title, replay);
-        shell.appendChild(cover);
-      }
-
-      /* CUSTOM PLAYER CONTROLS */
-
-      function setupControls() {
-        if (controlsInitialized) return;
-        controlsInitialized = true;
-
-        const mainToggle = shell.querySelector(".player-main-toggle");
-        const progressInput = shell.querySelector(".player-progress-track");
-        const volumeButton = shell.querySelector(".player-volume-button");
-        const volumeSlider = shell.querySelector(".player-volume-slider");
-        const speedSelect = shell.querySelector(".player-speed");
-        const fullscreenButton = shell.querySelector(".player-fullscreen");
-
-        function togglePlayback() {
-          if (!player || !playerInstanceReady) return;
-
-          const state = player.getPlayerState();
-
-          if (state === YT.PlayerState.PLAYING) {
-            player.pauseVideo();
-          } else {
-            shell.querySelector(".player-end-cover")?.remove();
-            player.playVideo();
-          }
-
-          showControls();
-        }
-
-        mainToggle.addEventListener("click", togglePlayback);
-        centerToggle.addEventListener("click", togglePlayback);
-
-        progressInput.addEventListener("input", () => {
-          if (!player || !playerInstanceReady) return;
-
-          const duration = player.getDuration();
-          const percentage = Number(progressInput.value) / 1000;
-
-          shell.querySelector(".player-progress-fill").style.width =
-            (percentage * 100) + "%";
-
-          shell.querySelector(".player-time-current").textContent =
-            formatTime(duration * percentage);
-
-          showControls();
-        });
-
-        progressInput.addEventListener("change", () => {
-          if (!player || !playerInstanceReady) return;
-
-          const duration = player.getDuration();
-          const percentage = Number(progressInput.value) / 1000;
-
-          player.seekTo(duration * percentage, true);
-          updateInterface();
-          showControls();
-        });
-
-        volumeSlider.addEventListener("input", () => {
-          if (!player || !playerInstanceReady) return;
-
-          const volume = Number(volumeSlider.value);
-          player.setVolume(volume);
-
-          if (volume === 0) {
-            player.mute();
-            volumeButton.textContent = "×";
-            volumeButton.setAttribute("aria-label", "Unmute");
-          } else {
-            player.unMute();
-            volumeButton.textContent = "◖))";
-            volumeButton.setAttribute("aria-label", "Mute");
-          }
-
-          showControls();
-        });
-
-        volumeButton.addEventListener("click", () => {
-          if (!player || !playerInstanceReady) return;
-
-          if (player.isMuted()) {
-            player.unMute();
-            player.setVolume(Number(volumeSlider.value) || 100);
-            volumeButton.textContent = "◖))";
-            volumeButton.setAttribute("aria-label", "Mute");
-          } else {
-            player.mute();
-            volumeButton.textContent = "×";
-            volumeButton.setAttribute("aria-label", "Unmute");
-          }
-
-          showControls();
-        });
-
-        speedSelect.addEventListener("change", () => {
-          if (!player || !playerInstanceReady) return;
-          player.setPlaybackRate(Number(speedSelect.value));
-          showControls();
-        });
-
-        fullscreenButton.addEventListener("click", async () => {
-          try {
-            if (!document.fullscreenElement) {
-              await shell.requestFullscreen();
-            } else {
-              await document.exitFullscreen();
-            }
-          } catch (error) {
-            console.warn("Fullscreen is not available.", error);
-          }
-
-          showControls();
-        });
-
-        shell.addEventListener("mousemove", showControls);
-        shell.addEventListener("touchstart", showControls, { passive: true });
-      }
-
-      /* FEATURED PLAYER */
-
-      function markSelectedCard(card) {
-        document.querySelectorAll(".video-card.is-selected").forEach(item => {
-          item.classList.remove("is-selected");
-        });
-
-        if (card) card.classList.add("is-selected");
-      }
-
-      function updateFeaturedDetails(card) {
-        const title = card.dataset.title || "Dance and Stuff";
-        const label = card.dataset.label || title;
-        const type = card.dataset.type || "Video";
-
-        titleElement.textContent = title;
-        labelElement.textContent = label;
-        typeElement.textContent = type;
-      }
-
-      function createPlayer(videoId, autoplay = false) {
-        mount.innerHTML = "";
-        mount.id = "featured-youtube-player";
-
-        playerInstanceReady = false;
-
-        player = new YT.Player("featured-youtube-player", {
-          videoId: videoId,
-
-          playerVars: {
-            autoplay: autoplay ? 1 : 0,
-            controls: 0,
-            disablekb: 1,
-            enablejsapi: 1,
-            fs: 0,
-            playsinline: 1,
-            rel: 0,
-            iv_load_policy: 3,
-            cc_load_policy: 0,
-            cc_lang_pref: "en",
-            modestbranding: 1
-          },
-
-          events: {
-            onReady: (event) => {
-              playerInstanceReady = true;
-
-              disableCaptions(event.target);
-              event.target.setVolume(100);
-
-              setupControls();
-
-              loading.classList.add("is-ready");
-              updatePlayState(false);
-
-              clearInterval(progressTimer);
-              progressTimer = setInterval(updateInterface, 250);
-
-              if (autoplay) {
-                event.target.playVideo();
-              }
-
-              if (pendingSelection) {
-                const pending = pendingSelection;
-                pendingSelection = null;
-                selectVideo(pending.card, pending.autoplay);
-              }
-            },
-
-            onStateChange: (event) => {
-              disableCaptions(event.target);
-
-              if (event.data === YT.PlayerState.PLAYING) {
-                loading.classList.add("is-ready");
-
-                shell.querySelector(".player-end-cover")?.remove();
-                shell.querySelector(".player-error")?.remove();
-
-                updatePlayState(true);
-              } else if (
-                event.data === YT.PlayerState.PAUSED ||
-                event.data === YT.PlayerState.ENDED ||
-                event.data === YT.PlayerState.CUED
-              ) {
-                loading.classList.add("is-ready");
-                updatePlayState(false);
-                updateInterface();
-
-                if (event.data === YT.PlayerState.ENDED) {
-                  shell.classList.add("paused");
-                  addEndScreen();
-                }
-              } else if (event.data === YT.PlayerState.BUFFERING) {
-                showControls();
-              }
-            },
-
-            onError: () => {
-              loading.classList.add("is-ready");
-
-              const error = document.createElement("div");
-              error.className = "player-error";
-              error.textContent =
-                "THIS VIDEO COULD NOT BE PLAYED. TRY WATCHING IT ON YOUTUBE.";
-
-              shell.querySelector(".player-error")?.remove();
-              shell.appendChild(error);
-              updatePlayState(false);
-            }
-          }
-        });
-      }
-
-      function selectVideo(card, autoplay = true) {
-        const videoId = card.dataset.video;
-        if (!videoId) return;
-
-        markSelectedCard(card);
-        updateFeaturedDetails(card);
-
-        loading.classList.remove("is-ready");
-        shell.querySelector(".player-end-cover")?.remove();
-        shell.querySelector(".player-error")?.remove();
-        shell.classList.remove("controls-hidden");
-        shell.classList.add("paused");
-
-        clearTimeout(hideControlsTimer);
-
-        if (player && playerInstanceReady) {
-          try {
-            if (autoplay) {
-              player.loadVideoById(videoId);
-            } else {
-              player.cueVideoById(videoId);
-            }
-            return;
-          } catch (error) {
-            console.warn("Could not change the video.", error);
-          }
-        }
-
-        if (player && !playerInstanceReady) {
-          pendingSelection = { card, autoplay };
-          return;
-        }
-
-        if (!apiReady || !window.YT || !window.YT.Player) {
-          pendingSelection = { card, autoplay };
-          return;
-        }
-
-        createPlayer(videoId, autoplay);
-      }
-
-      async function handleVideoSelection(card) {
-        try {
-          await loadYouTubeAPI();
-          selectVideo(card, true);
-
-          featuredSlot.scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-          });
-        } catch (error) {
-          console.error("Could not load the video player.", error);
-          loading.classList.add("is-ready");
-        }
-      }
-
-      /* VIDEO THUMBNAILS */
-
-      document.querySelectorAll(".video-card[data-video]").forEach(card => {
-        const image = card.querySelector(".video-card-media img");
-        const videoId = card.dataset.video;
-        const customThumbnail = card.dataset.thumbnail;
-
-        if (image && videoId) {
-          const youtubeThumbnail =
-            `https://img.youtube.com/vi/${encodeURIComponent(videoId)}/maxresdefault.jpg`;
-
-          if (customThumbnail) {
-            image.addEventListener("error", () => {
-              if (image.dataset.fallbackUsed === "true") return;
-              image.dataset.fallbackUsed = "true";
-              image.src = youtubeThumbnail;
-            });
-
-            image.src = customThumbnail;
-          } else {
-            image.src = youtubeThumbnail;
-          }
-        }
-
-        const button = card.querySelector(".video-card-media");
-
-        button?.addEventListener("click", () => {
-          handleVideoSelection(card);
-        });
+      button.addEventListener("click", event => {
+        event.preventDefault();
+        playVideo(card);
       });
+    });
 
-      /* INITIAL VIDEO: EPISODE 11, LOADED BUT NOT PLAYING */
+    /*
+      CAROUSEL
+    */
 
-      const initialCard = document.querySelector(
-        '.episodes-carousel [data-video="eYe-C-8P0es"]'
+    function setupCarousel(carousel) {
+      const name = carousel.dataset.carousel;
+
+      const count = document.querySelector(
+        `[data-carousel-count="${name}"]`
       );
 
-      if (initialCard) {
-        markSelectedCard(initialCard);
-        updateFeaturedDetails(initialCard);
+      const buttons = document.querySelectorAll(
+        `[data-carousel-button="${name}"]`
+      );
 
-        loadYouTubeAPI()
-          .then(() => {
-            selectVideo(initialCard, false);
-          })
-          .catch(error => {
-            console.error("Could not load Episode 11.", error);
-            loading.classList.add("is-ready");
-          });
+      const cards = Array.from(
+        carousel.querySelectorAll(".video-card")
+      );
+
+      if (!cards.length) return;
+
+      function getStep() {
+        const width = cards[0].getBoundingClientRect().width;
+        const styles = getComputedStyle(carousel);
+        const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+
+        return width + gap;
       }
 
-      /* EPISODE CAROUSEL: ARROWS, DRAGGING AND POSITION */
-
-      function setupCarousel(carousel) {
-        const carouselName = carousel.dataset.carousel;
-        const count = document.querySelector(
-          `[data-carousel-count="${carouselName}"]`
-        );
-        const buttons = document.querySelectorAll(
-          `[data-carousel-button="${carouselName}"]`
+      function updateCarouselControls() {
+        const maxScroll = Math.max(
+          0,
+          carousel.scrollWidth - carousel.clientWidth
         );
 
-        const cards = Array.from(carousel.querySelectorAll(".video-card"));
+        const step = getStep();
 
-        if (!cards.length) return;
+        const currentIndex = Math.min(
+          cards.length,
+          Math.max(1, Math.round(carousel.scrollLeft / step) + 1)
+        );
 
-        function getStep() {
-          const firstCard = cards[0];
-          const styles = window.getComputedStyle(carousel);
-          const gap = parseFloat(styles.columnGap || styles.gap) || 0;
-
-          return firstCard.getBoundingClientRect().width + gap;
-        }
-
-        function updateCarouselControls() {
-          const maxScroll = Math.max(
-            0,
-            carousel.scrollWidth - carousel.clientWidth
-          );
-
-          const step = getStep();
-          const currentIndex = Math.min(
-            cards.length,
-            Math.max(1, Math.round(carousel.scrollLeft / step) + 1)
-          );
-
-          if (count) {
-            count.textContent =
-              String(currentIndex).padStart(2, "0") +
-              " / " +
-              String(cards.length).padStart(2, "0");
-          }
-
-          buttons.forEach(button => {
-            const direction = Number(button.dataset.direction);
-
-            button.disabled = direction < 0
-              ? carousel.scrollLeft <= 2
-              : carousel.scrollLeft >= maxScroll - 2;
-          });
+        if (count) {
+          count.textContent =
+            String(currentIndex).padStart(2, "0") +
+            " / " +
+            String(cards.length).padStart(2, "0");
         }
 
         buttons.forEach(button => {
-          button.addEventListener("click", () => {
-            const direction = Number(button.dataset.direction);
-            const step = getStep();
+          const direction = Number(button.dataset.direction);
 
-            carousel.scrollBy({
-              left: direction * step,
-              behavior: "smooth"
-            });
-          });
+          button.disabled = direction < 0
+            ? carousel.scrollLeft <= 2
+            : carousel.scrollLeft >= maxScroll - 2;
         });
-
-        carousel.addEventListener("scroll", updateCarouselControls, {
-          passive: true
-        });
-
-        window.addEventListener("resize", updateCarouselControls);
-
-        /* Mouse drag scrolling */
-
-        let isDragging = false;
-        let startX = 0;
-        let startScrollLeft = 0;
-        let moved = false;
-        let suppressClick = false;
-
-        carousel.addEventListener("mousedown", event => {
-          if (event.button !== 0) return;
-
-          isDragging = true;
-          moved = false;
-          startX = event.pageX;
-          startScrollLeft = carousel.scrollLeft;
-
-          carousel.classList.add("is-dragging");
-        });
-
-        window.addEventListener("mousemove", event => {
-          if (!isDragging) return;
-
-          const distance = event.pageX - startX;
-
-          if (Math.abs(distance) > 5) {
-            moved = true;
-          }
-
-          if (moved) {
-            carousel.scrollLeft = startScrollLeft - distance;
-          }
-        });
-
-        function endDrag() {
-          if (!isDragging) return;
-
-          isDragging = false;
-          carousel.classList.remove("is-dragging");
-
-          if (moved) {
-            suppressClick = true;
-
-            setTimeout(() => {
-              suppressClick = false;
-            }, 80);
-          }
-        }
-
-        window.addEventListener("mouseup", endDrag);
-        window.addEventListener("blur", endDrag);
-
-        carousel.addEventListener("click", event => {
-          if (!suppressClick) return;
-
-          event.preventDefault();
-          event.stopPropagation();
-          event.stopImmediatePropagation();
-        }, true);
-
-        updateCarouselControls();
       }
 
-      document.querySelectorAll("[data-carousel]").forEach(setupCarousel);
+      buttons.forEach(button => {
+        button.addEventListener("click", () => {
+          const direction = Number(button.dataset.direction);
 
-      /* KEYBOARD */
+          carousel.scrollBy({
+            left: direction * getStep(),
+            behavior: "smooth"
+          });
+        });
+      });
 
-      document.addEventListener("keydown", event => {
-        if (event.key === "Escape" && document.fullscreenElement) {
-          document.exitFullscreen().catch(() => {});
+      carousel.addEventListener(
+        "scroll",
+        updateCarouselControls,
+        { passive: true }
+      );
+
+      window.addEventListener("resize", updateCarouselControls);
+
+      /*
+        DESKTOP MOUSE DRAG
+      */
+
+      let isDragging = false;
+      let startX = 0;
+      let startScrollLeft = 0;
+      let moved = false;
+      let suppressClick = false;
+
+      carousel.addEventListener("mousedown", event => {
+        if (event.button !== 0) return;
+
+        // Do not initiate a drag from an embedded player.
+        if (event.target.closest("iframe")) return;
+
+        isDragging = true;
+        moved = false;
+        startX = event.pageX;
+        startScrollLeft = carousel.scrollLeft;
+
+        carousel.classList.add("is-dragging");
+      });
+
+      window.addEventListener("mousemove", event => {
+        if (!isDragging) return;
+
+        const distance = event.pageX - startX;
+
+        if (Math.abs(distance) > 5) {
+          moved = true;
+        }
+
+        if (moved) {
+          carousel.scrollLeft = startScrollLeft - distance;
         }
       });
 
-      /* CLEANUP */
+      function endDrag() {
+        if (!isDragging) return;
 
-      window.addEventListener("pagehide", () => {
-        clearInterval(progressTimer);
-        clearTimeout(hideControlsTimer);
-      });
+        isDragging = false;
+        carousel.classList.remove("is-dragging");
 
-    })();
+        if (moved) {
+          suppressClick = true;
+
+          requestAnimationFrame(() => {
+            setTimeout(() => {
+              suppressClick = false;
+            }, 150);
+          });
+        }
+      }
+
+      window.addEventListener("mouseup", endDrag);
+      window.addEventListener("blur", endDrag);
+
+      carousel.addEventListener("click", event => {
+        if (!suppressClick) return;
+
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+      }, true);
+
+      updateCarouselControls();
+    }
+
+    document.querySelectorAll("[data-carousel]").forEach(setupCarousel);
+
+    /*
+      ESCAPE KEY
+    */
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+  })();
   </script>
 
 </body>

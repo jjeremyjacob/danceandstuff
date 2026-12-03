@@ -23,13 +23,13 @@
       "type": "dropdown",
       "items": [
         {
-          "label": "Podcast Trivia",
-          "url": "podcasttrivia.html"
-        },
-        {
           "label": "About",
           "url": "about.html"
+        },       {
+          "label": "Podcast Trivia",
+          "url": "podcasttrivia.html"
         }
+ 
       ]
     },
     {
