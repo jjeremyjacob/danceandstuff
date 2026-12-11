@@ -383,6 +383,30 @@
   text-transform: uppercase;
 }
 
+
+.about-host-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 18px;
+}
+
+.about-host-links a {
+  color: var(--about-wine);
+  font: 500 10px/1.4 var(--about-mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color .2s ease, opacity .2s ease;
+}
+
+.about-host-links a:hover {
+  color: var(--about-blue);
+  opacity: .7;
+}
+
+
 /* HISTORY WITHIN HOST SECTION */
 
 .about-history-block {
@@ -1033,33 +1057,47 @@
       <span>Reid / Jack / Jeremy<br>Dance And Stuff</span>
     </div>
 
-    <div class="about-host-list">
+    
+<div class="about-host-list">
 
-      <article class="about-host">
-        <span class="about-host-number">01 / HOST</span>
-        <div>
-          <h3 class="about-host-name">Reid<br><em>Bartelme</em></h3>
-          <div class="about-host-role">Original host / Artist</div>
-        </div>
-      </article>
-
-      <article class="about-host">
-        <span class="about-host-number">02 / HOST</span>
-        <div>
-          <h3 class="about-host-name">Jack<br><em>Ferver</em></h3>
-          <div class="about-host-role">Original host / Artist</div>
-        </div>
-      </article>
-
-      <article class="about-host">
-        <span class="about-host-number">03 / HOST</span>
-        <div>
-          <h3 class="about-host-name">Jeremy<br><em>Jacob</em></h3>
-          <div class="about-host-role">Co-host / Producer</div>
-        </div>
-      </article>
-
+  <article class="about-host">
+    <span class="about-host-number">01 / HOST</span>
+    <div>
+      <h3 class="about-host-name">Reid<br><em>Bartelme</em></h3>
+      <div class="about-host-role">Original host / Artist</div>
+      <div class="about-host-links">
+        <a href="https://reidandharriet.com" target="_blank" rel="noopener noreferrer">Website ↗</a>
+        <a href="https://www.instagram.com/reidbartelme/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+      </div>
     </div>
+  </article>
+
+  <article class="about-host">
+    <span class="about-host-number">02 / HOST</span>
+    <div>
+      <h3 class="about-host-name">Jack<br><em>Ferver</em></h3>
+      <div class="about-host-role">Original host / Artist</div>
+      <div class="about-host-links">
+        <a href="https://jackferver.com" target="_blank" rel="noopener noreferrer">Website ↗</a>
+        <a href="https://www.instagram.com/jackferver/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="about-host">
+    <span class="about-host-number">03 / HOST</span>
+    <div>
+      <h3 class="about-host-name">Jeremy<br><em>Jacob</em></h3>
+      <div class="about-host-role">Co-host / Producer</div>
+      <div class="about-host-links">
+        <a href="https://adollshousepictures.com" target="_blank" rel="noopener noreferrer">Website ↗</a>
+        <a href="https://www.instagram.com/adollshousepictures/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+      </div>
+    </div>
+  </article>
+
+</div>
+
 
     <div class="about-history-block" id="history">
 
